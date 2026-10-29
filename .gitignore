@@ -1,0 +1,19 @@
+# 数据与产物不入库
+data/raw/
+data/processed/
+logs/
+*.csv
+*.parquet
+*.h5
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# macOS
+.DS_Store
