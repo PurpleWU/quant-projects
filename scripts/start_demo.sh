@@ -37,5 +37,8 @@ echo "----------------------------------------"
 echo "公网地址: ${url:-未取到，看 $LOG}"
 echo "登录账号: $(sed -n '1p' "$HOME/quant-projects/.gate_login.txt")"
 echo "密码在  : $HOME/quant-projects/.gate_login.txt"
-echo "本机地址: http://127.0.0.1:8765/  （管理员号在 .demo_login.txt）"
+echo "本机地址: http://127.0.0.1:8765/  （管理员号在 .admin_login.txt）"
 echo "----------------------------------------"
+
+# 顺手把本机页面打开
+[ -n "${url:-}" ] && open "http://127.0.0.1:8765/"
