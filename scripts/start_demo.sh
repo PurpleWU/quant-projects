@@ -34,6 +34,7 @@ for i in $(seq 1 30); do
 done
 
 echo "----------------------------------------"
+[ -n "${url:-}" ] && echo "$url" > "$HOME/quant-projects/CURRENT_DEMO_URL.txt"
 echo "公网地址: ${url:-未取到，看 $LOG}"
 echo "登录账号: $(sed -n '1p' "$HOME/quant-projects/.gate_login.txt")"
 echo "密码在  : $HOME/quant-projects/.gate_login.txt"
