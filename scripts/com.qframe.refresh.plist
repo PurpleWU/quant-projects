@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.qframe.refresh</string>
+
+  <!-- 每天 18:30（A 股收盘 15:00，行情与财报通常 17:00 前落定）跑一次全量刷新：
+       刷行情(含指数) → 判定/风险/形态入库 → 对账 → 推荐台账 → 财务预热 → 资讯 → 报表 → selfcheck 闸门 -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/apple/quant-projects/scripts/refresh_all.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>18</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/apple/quant-projects/quant-framework</string>
+
+  <!-- 机器睡眠错过时点后，唤醒时补跑一次（这是 launchd 比 cron 强的地方） -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/apple/quant-projects/reports/launchd_refresh.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/apple/quant-projects/reports/launchd_refresh.err.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/apple/.hermes/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>NO_PROXY</key>
+    <string>*</string>
+    <key>LANG</key>
+    <string>zh_CN.UTF-8</string>
+  </dict>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+</dict>
+</plist>
