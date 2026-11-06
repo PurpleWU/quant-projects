@@ -51,7 +51,7 @@ ${files}$([ "$n" -gt 5 ] && echo "… 等 ${n} 个文件")"
 
   if git -c user.name=apple -c user.email=apple@local commit -q -m "$msg" 2>>"$LOG"; then
     sha=$(git rev-parse --short HEAD)
-    say "$repo 已提交 $sha（$n 个文件）"
+    say "$repo 已提交 ${sha}（${n} 个文件）"
   else
     say "$repo 提交失败，看上面的报错"
   fi
