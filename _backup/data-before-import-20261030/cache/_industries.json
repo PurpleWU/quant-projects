@@ -1,0 +1,188 @@
+[
+ {
+  "code": "801010",
+  "name": "农林牧渔",
+  "count": 104,
+  "source": "sw"
+ },
+ {
+  "code": "801030",
+  "name": "基础化工",
+  "count": 413,
+  "source": "sw"
+ },
+ {
+  "code": "801040",
+  "name": "钢铁",
+  "count": 44,
+  "source": "sw"
+ },
+ {
+  "code": "801050",
+  "name": "有色金属",
+  "count": 141,
+  "source": "sw"
+ },
+ {
+  "code": "801080",
+  "name": "电子",
+  "count": 496,
+  "source": "sw"
+ },
+ {
+  "code": "801880",
+  "name": "汽车",
+  "count": 291,
+  "source": "sw"
+ },
+ {
+  "code": "801110",
+  "name": "家用电器",
+  "count": 93,
+  "source": "sw"
+ },
+ {
+  "code": "801120",
+  "name": "食品饮料",
+  "count": 122,
+  "source": "sw"
+ },
+ {
+  "code": "801130",
+  "name": "纺织服饰",
+  "count": 106,
+  "source": "sw"
+ },
+ {
+  "code": "801140",
+  "name": "轻工制造",
+  "count": 156,
+  "source": "sw"
+ },
+ {
+  "code": "801150",
+  "name": "医药生物",
+  "count": 480,
+  "source": "sw"
+ },
+ {
+  "code": "801160",
+  "name": "公用事业",
+  "count": 137,
+  "source": "sw"
+ },
+ {
+  "code": "801170",
+  "name": "交通运输",
+  "count": 126,
+  "source": "sw"
+ },
+ {
+  "code": "801180",
+  "name": "房地产",
+  "count": 95,
+  "source": "sw"
+ },
+ {
+  "code": "801200",
+  "name": "商贸零售",
+  "count": 99,
+  "source": "sw"
+ },
+ {
+  "code": "801210",
+  "name": "社会服务",
+  "count": 82,
+  "source": "sw"
+ },
+ {
+  "code": "801780",
+  "name": "银行",
+  "count": 42,
+  "source": "sw"
+ },
+ {
+  "code": "801790",
+  "name": "非银金融",
+  "count": 79,
+  "source": "sw"
+ },
+ {
+  "code": "801230",
+  "name": "综合",
+  "count": 20,
+  "source": "sw"
+ },
+ {
+  "code": "801710",
+  "name": "建筑材料",
+  "count": 72,
+  "source": "sw"
+ },
+ {
+  "code": "801720",
+  "name": "建筑装饰",
+  "count": 147,
+  "source": "sw"
+ },
+ {
+  "code": "801730",
+  "name": "电力设备",
+  "count": 379,
+  "source": "sw"
+ },
+ {
+  "code": "801890",
+  "name": "机械设备",
+  "count": 543,
+  "source": "sw"
+ },
+ {
+  "code": "801740",
+  "name": "国防军工",
+  "count": 137,
+  "source": "sw"
+ },
+ {
+  "code": "801750",
+  "name": "计算机",
+  "count": 334,
+  "source": "sw"
+ },
+ {
+  "code": "801760",
+  "name": "传媒",
+  "count": 130,
+  "source": "sw"
+ },
+ {
+  "code": "801770",
+  "name": "通信",
+  "count": 123,
+  "source": "sw"
+ },
+ {
+  "code": "801950",
+  "name": "煤炭",
+  "count": 33,
+  "source": "sw"
+ },
+ {
+  "code": "801960",
+  "name": "石油石化",
+  "count": 47,
+  "source": "sw"
+ },
+ {
+  "code": "801970",
+  "name": "环保",
+  "count": 130,
+  "source": "sw"
+ },
+ {
+  "code": "801980",
+  "name": "美容护理",
+  "count": 28,
+  "source": "sw"
+ }
+]

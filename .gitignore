@@ -17,3 +17,7 @@ venv/
 
 # macOS
 .DS_Store
+# 账号密码等凭据，永不入库
+.*_login.txt
+login*.txt
+reports/*_login.txt

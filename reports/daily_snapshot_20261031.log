@@ -1,0 +1,4 @@
+  File "/Users/apple/quant-projects/quant-framework/scripts/daily_snapshot.py", line 185
+    global CSV, WATCH_CSV, INCLUDE_WATCH
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: name 'CSV' is used prior to global declaration

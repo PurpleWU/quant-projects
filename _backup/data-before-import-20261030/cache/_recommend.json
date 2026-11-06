@@ -1,0 +1,718 @@
+{
+ "generated_at": "2026-10-30T01:06:46",
+ "weights": {
+  "industry": {
+   "strength": 0.4,
+   "breadth": 0.3,
+   "volume": 0.2,
+   "momentum": 0.1
+  },
+  "stock": {
+   "momentum": 0.5,
+   "relative": 0.3,
+   "liquidity": 0.2
+  }
+ },
+ "industries": [
+  {
+   "industry": "银行",
+   "score": 2.486,
+   "ret20": 0.0573,
+   "ret60": 0.0839,
+   "strength": 0.0573,
+   "breadth": 0.952,
+   "vol_ratio": 1.052
+  },
+  {
+   "industry": "煤炭",
+   "score": 1.306,
+   "ret20": -0.0087,
+   "ret60": 0.071,
+   "strength": -0.0087,
+   "breadth": 0.636,
+   "vol_ratio": 0.865
+  },
+  {
+   "industry": "食品饮料",
+   "score": 1.043,
+   "ret20": 0.022,
+   "ret60": -0.0078,
+   "strength": 0.022,
+   "breadth": 0.377,
+   "vol_ratio": 0.926
+  },
+  {
+   "industry": "家用电器",
+   "score": 0.789,
+   "ret20": -0.0191,
+   "ret60": -0.0209,
+   "strength": -0.0191,
+   "breadth": 0.228,
+   "vol_ratio": 1.035
+  },
+  {
+   "industry": "交通运输",
+   "score": 0.781,
+   "ret20": -0.0272,
+   "ret60": -0.009,
+   "strength": -0.0272,
+   "breadth": 0.325,
+   "vol_ratio": 0.957
+  },
+  {
+   "industry": "石油石化",
+   "score": 0.756,
+   "ret20": 0.0126,
+   "ret60": 0.0755,
+   "strength": 0.0126,
+   "breadth": 0.234,
+   "vol_ratio": 0.862
+  },
+  {
+   "industry": "传媒",
+   "score": 0.677,
+   "ret20": -0.0538,
+   "ret60": 0.0476,
+   "strength": -0.0538,
+   "breadth": 0.192,
+   "vol_ratio": 1.048
+  },
+  {
+   "industry": "公用事业",
+   "score": 0.342,
+   "ret20": -0.018,
+   "ret60": -0.0285,
+   "strength": -0.018,
+   "breadth": 0.234,
+   "vol_ratio": 0.787
+  }
+ ],
+ "picked_industries": [
+  "银行",
+  "煤炭",
+  "食品饮料"
+ ],
+ "stocks": [
+  {
+   "symbol": "sh601328",
+   "name": "交通银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 1.132,
+   "price": 8.56,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.1383,
+   "ret60": 0.2073,
+   "drawdown": -0.1493,
+   "amount20": 1961914735.0,
+   "reasons": [
+    "20日 +13.8%",
+    "60日 +20.7%",
+    "日均成交额 19.6 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601988",
+   "name": "中国银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.858,
+   "price": 7.16,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0881,
+   "ret60": 0.1913,
+   "drawdown": -0.1471,
+   "amount20": 2202673989.0,
+   "reasons": [
+    "20日 +8.8%",
+    "60日 +19.1%",
+    "日均成交额 22.0 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601288",
+   "name": "农业银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.803,
+   "price": 7.56,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.1267,
+   "ret60": 0.1101,
+   "drawdown": -0.2883,
+   "amount20": 2579608896.0,
+   "reasons": [
+    "20日 +12.7%",
+    "60日 +11.0%",
+    "日均成交额 25.8 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601398",
+   "name": "工商银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.802,
+   "price": 8.78,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.1044,
+   "ret60": 0.1242,
+   "drawdown": -0.1531,
+   "amount20": 3055542649.0,
+   "reasons": [
+    "20日 +10.4%",
+    "60日 +12.4%",
+    "日均成交额 30.6 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601939",
+   "name": "建设银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.576,
+   "price": 12.04,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.1117,
+   "ret60": 0.1326,
+   "drawdown": -0.1126,
+   "amount20": 1317336216.0,
+   "reasons": [
+    "20日 +11.2%",
+    "60日 +13.3%",
+    "日均成交额 13.2 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600519",
+   "name": "贵州茅台",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "good",
+    "fails": 0,
+    "missing": 0,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.472,
+   "price": 1354.0,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0821,
+   "ret60": 0.025,
+   "drawdown": -0.2307,
+   "amount20": 4779893236.0,
+   "reasons": [
+    "20日 +8.2%",
+    "60日 +2.5%",
+    "日均成交额 47.8 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600036",
+   "name": "招商银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 10,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.451,
+   "price": 42.94,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0576,
+   "ret60": 0.0827,
+   "drawdown": -0.1618,
+   "amount20": 3448792022.0,
+   "reasons": [
+    "20日 +5.8%",
+    "60日 +8.3%",
+    "日均成交额 34.5 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601658",
+   "name": "邮储银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": 0.249,
+   "price": 5.74,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0789,
+   "ret60": 0.1211,
+   "drawdown": -0.1804,
+   "amount20": 942658154.0,
+   "reasons": [
+    "20日 +7.9%",
+    "60日 +12.1%",
+    "日均成交额 9.4 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601166",
+   "name": "兴业银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 10,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": 0.234,
+   "price": 19.4,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0856,
+   "ret60": 0.0436,
+   "drawdown": -0.1886,
+   "amount20": 1883909507.0,
+   "reasons": [
+    "20日 +8.6%",
+    "60日 +4.4%",
+    "日均成交额 18.8 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600919",
+   "name": "江苏银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": 0.131,
+   "price": 12.73,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0547,
+   "ret60": 0.0955,
+   "drawdown": -0.0994,
+   "amount20": 1258409709.0,
+   "reasons": [
+    "20日 +5.5%",
+    "60日 +9.6%",
+    "日均成交额 12.6 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601838",
+   "name": "成都银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": -0.144,
+   "price": 19.9,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0557,
+   "ret60": 0.1043,
+   "drawdown": -0.1662,
+   "amount20": 514280765.0,
+   "reasons": [
+    "20日 +5.6%",
+    "60日 +10.4%",
+    "日均成交额 5.1 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601009",
+   "name": "南京银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": -0.145,
+   "price": 12.36,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0537,
+   "ret60": 0.0785,
+   "drawdown": -0.1619,
+   "amount20": 696512138.0,
+   "reasons": [
+    "20日 +5.4%",
+    "60日 +7.9%",
+    "日均成交额 7.0 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sz002142",
+   "name": "宁波银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": -0.157,
+   "price": 34.98,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0075,
+   "ret60": 0.0959,
+   "drawdown": -0.115,
+   "amount20": 1092301736.0,
+   "reasons": [
+    "20日 +0.7%",
+    "60日 +9.6%",
+    "日均成交额 10.9 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sz000001",
+   "name": "平安银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": -0.215,
+   "price": 11.54,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0167,
+   "ret60": 0.0453,
+   "drawdown": -0.1247,
+   "amount20": 1393190582.0,
+   "reasons": [
+    "20日 +1.7%",
+    "60日 +4.5%",
+    "日均成交额 13.9 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600926",
+   "name": "杭州银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260930"
+   },
+   "score": -0.261,
+   "price": 17.09,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0246,
+   "ret60": 0.0837,
+   "drawdown": -0.1571,
+   "amount20": 721263847.0,
+   "reasons": [
+    "20日 +2.5%",
+    "60日 +8.4%",
+    "日均成交额 7.2 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh601225",
+   "name": "陕西煤业",
+   "industry": "煤炭",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 1,
+    "missing": 0,
+    "bad": [
+     "流动比率"
+    ],
+    "period": "20260930"
+   },
+   "score": -0.271,
+   "price": 27.5,
+   "asof": "2026-10-29",
+   "fin_fails": 1,
+   "ret20": 0.073,
+   "ret60": 0.1183,
+   "drawdown": -0.2356,
+   "amount20": 999337671.0,
+   "reasons": [
+    "20日 +7.3%",
+    "60日 +11.8%",
+    "日均成交额 10.0 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600016",
+   "name": "民生银行",
+   "industry": "银行",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 0,
+    "missing": 11,
+    "bad": [],
+    "period": "20260630"
+   },
+   "score": -0.436,
+   "price": 3.54,
+   "asof": "2026-10-29",
+   "fin_fails": 0,
+   "ret20": 0.0202,
+   "ret60": 0.0261,
+   "drawdown": -0.2325,
+   "amount20": 867061438.0,
+   "reasons": [
+    "20日 +2.0%",
+    "60日 +2.6%",
+    "日均成交额 8.7 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sz000858",
+   "name": "五 粮 液",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 2,
+    "missing": 0,
+    "bad": [
+     "收现比(销售收现/营业收入)",
+     "净现比(经营现金流/归母净利)"
+    ],
+    "period": "20260930"
+   },
+   "score": -1.367,
+   "price": 72.28,
+   "asof": "2026-10-29",
+   "fin_fails": 2,
+   "ret20": 0.0276,
+   "ret60": -0.0384,
+   "drawdown": -0.402,
+   "amount20": 1899112101.0,
+   "reasons": [
+    "20日 +2.8%",
+    "60日 -3.8%",
+    "日均成交额 19.0 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600809",
+   "name": "山西汾酒",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 2,
+    "missing": 0,
+    "bad": [
+     "收现比(销售收现/营业收入)",
+     "净现比(经营现金流/归母净利)"
+    ],
+    "period": "20260930"
+   },
+   "score": -1.669,
+   "price": 117.18,
+   "asof": "2026-10-29",
+   "fin_fails": 2,
+   "ret20": 0.0276,
+   "ret60": -0.0397,
+   "drawdown": -0.4772,
+   "amount20": 810594772.0,
+   "reasons": [
+    "20日 +2.8%",
+    "60日 -4.0%",
+    "日均成交额 8.1 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sz000568",
+   "name": "泸州老窖",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 1,
+    "missing": 0,
+    "bad": [
+     "净现比(经营现金流/归母净利)"
+    ],
+    "period": "20260930"
+   },
+   "score": -1.887,
+   "price": 70.06,
+   "asof": "2026-10-29",
+   "fin_fails": 1,
+   "ret20": -0.0284,
+   "ret60": -0.1607,
+   "drawdown": -0.493,
+   "amount20": 864719993.0,
+   "reasons": [
+    "20日 -2.8%",
+    "60日 -16.1%",
+    "日均成交额 8.6 亿"
+   ],
+   "warnings": []
+  },
+  {
+   "symbol": "sh600186",
+   "name": "莲花控股",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "watch",
+    "fails": 2,
+    "missing": 0,
+    "bad": [
+     "收现比(销售收现/营业收入)",
+     "净现比(经营现金流/归母净利)"
+    ],
+    "period": "20260630"
+   },
+   "score": -3.157,
+   "price": 8.69,
+   "asof": "2026-10-29",
+   "fin_fails": 2,
+   "ret20": -0.3606,
+   "ret60": 0.0358,
+   "drawdown": -0.5013,
+   "amount20": 1426485534.0,
+   "reasons": [
+    "20日 -36.1%",
+    "60日 +3.6%",
+    "日均成交额 14.3 亿"
+   ],
+   "warnings": [
+    "近一年最大回撤 -50%，仍处深度回撤"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "symbol": "sh601088",
+   "name": "中国神华",
+   "industry": "煤炭",
+   "fundamental": {
+    "grade": "bad",
+    "fails": 3,
+    "missing": 0,
+    "bad": [
+     "流动比率",
+     "应收增速 − 营收增速",
+     "存货增速 − 营收增速"
+    ],
+    "period": "20260930"
+   },
+   "reason": "财务体检 3 项不通过：流动比率、应收增速 − 营收增速、存货增速 − 营收增速"
+  },
+  {
+   "symbol": "sh600887",
+   "name": "伊利股份",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "bad",
+    "fails": 3,
+    "missing": 0,
+    "bad": [
+     "流动比率",
+     "速动比率",
+     "货币资金/短期有息负债"
+    ],
+    "period": "20260930"
+   },
+   "reason": "财务体检 3 项不通过：流动比率、速动比率、货币资金/短期有息负债"
+  },
+  {
+   "symbol": "sh605179",
+   "name": "一鸣食品",
+   "industry": "食品饮料",
+   "fundamental": {
+    "grade": "bad",
+    "fails": 3,
+    "missing": 0,
+    "bad": [
+     "流动比率",
+     "速动比率",
+     "现金比率(%)"
+    ],
+    "period": "20260930"
+   },
+   "reason": "财务体检 3 项不通过：流动比率、速动比率、现金比率(%)"
+  }
+ ],
+ "method": "行业:相对沪深300强度40% + 当日上涨家数占比30% + 成交额抬升20% + 中期动量10%;个股:先过三表勾稽(≥3项不通过剔除，1-2项每项扣 0.5 分)，再按 20日动量50% + 60日动量30% + 流动性20% 排序;银行/白酒等行业按行业口径豁免不适用的指标",
+ "caveats": [
+  "这套排序还没有样本外验证;对账要等 T+5/10/20 的实际结果",
+  "广度用当日快照,不做历史,因此只反映今天",
+  "估值分位多数标的未取数,未参与打分",
+  "财务体检用最新一期定期报告,季报未审计;剔除规则是「≥3 项不通过」"
+ ]
+}
