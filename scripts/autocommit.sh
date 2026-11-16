@@ -49,7 +49,9 @@ for repo in "${REPOS[@]}"; do
 自动提交（scripts/autocommit.sh，launchd 每 5 分钟）：
 ${files}$([ "$n" -gt 5 ] && echo "… 等 ${n} 个文件")"
 
-  if git -c user.name=apple -c user.email=apple@local commit -q -m "$msg" 2>>"$LOG"; then
+  # 用仓库自己的 user.name/email（已设为仓库所有者）；不要再硬编码本地身份，
+  # 否则推到 Gitee 的提交会显示成 apple <apple@local>。
+  if git commit -q -m "$msg" 2>>"$LOG"; then
     sha=$(git rev-parse --short HEAD)
     say "$repo 已提交 ${sha}（${n} 个文件）"
   else
