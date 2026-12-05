@@ -457,3 +457,4 @@ MA金叉              4269   46.6%    +0.40%   48.4%    +0.59%   50.3%    +0.93%
 ✅ 数据闸门通过
 ===== [18:54:10] 1/7 daily_snapshot --task all（刷行情→入库→判定对账→推荐→推荐对账） 清单: data/demo/holdings_e834c5759a3d4443.csv + data/demo/watch_e834c5759a3d4443.csv =====
 ===== [18:30:00] 1/7 daily_snapshot --task all（刷行情→入库→判定对账→推荐→推荐对账） 清单: data/demo/holdings_e834c5759a3d4443.csv + data/demo/watch_e834c5759a3d4443.csv =====
+===== [19:29:18] 1/7 daily_snapshot --task all（刷行情→入库→判定对账→推荐→推荐对账） 清单: data/demo/holdings_e834c5759a3d4443.csv + data/demo/watch_e834c5759a3d4443.csv =====
