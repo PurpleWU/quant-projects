@@ -844,3 +844,79 @@ MA金叉              4291   46.5%    +0.39%   48.3%    +0.58%   50.3%    +0.92%
 日志: /Users/apple/quant-projects/reports/refresh_20261209_1830.log
 ✅ 数据闸门通过
 ===== [18:34:01] 1/7 daily_snapshot --task all（刷行情→入库→判定对账→推荐→推荐对账） 清单: data/demo/holdings_e834c5759a3d4443.csv + data/demo/watch_e834c5759a3d4443.csv =====
+[fetch] 行情刷新 50/50｜指数 2/2
+[snapshot] 判定 50 条、风险 50 条、形态 45 条（2026-12-10）
+[review] 对账回填 22 条(到期 22，数据不足 0)
+Please wait for a moment:   0%|          | 0/70 [00:00<?, ?it/s]Please wait for a moment:   1%|▏         | 1/70 [00:00<00:32,  2.15it/s]Please wait for a moment:   3%|▎         | 2/70 [00:00<00:31,  2.18it/s]Please wait for a moment:   4%|▍         | 3/70 [00:01<00:30,  2.20it/s]Please wait for a moment:   6%|▌         | 4/70 [00:01<00:29,  2.23it/s]Please wait for a moment:   7%|▋         | 5/70 [00:02<00:29,  2.23it/s]Please wait for a moment:   9%|▊         | 6/70 [00:02<00:29,  2.21it/s]Please wait for a moment:  10%|█         | 7/70 [00:03<00:28,  2.21it/s]Please wait for a moment:  11%|█▏        | 8/70 [00:03<00:27,  2.22it/s]Please wait for a moment:  13%|█▎        | 9/70 [00:04<00:27,  2.21it/s]Please wait for a moment:  14%|█▍        | 10/70 [00:04<00:26,  2.23it/s]Please wait for a moment:  16%|█▌        | 11/70 [00:04<00:26,  2.20it/s]Please wait for a moment:  17%|█▋        | 12/70 [00:05<00:26,  2.17it/s]Please wait for a moment:  19%|█▊        | 13/70 [00:06<00:27,  2.05it/s]Please wait for a moment:  20%|██        | 14/70 [00:06<00:29,  1.93it/s]Please wait for a moment:  21%|██▏       | 15/70 [00:07<00:27,  1.98it/s]Please wait for a moment:  23%|██▎       | 16/70 [00:07<00:28,  1.88it/s]Please wait for a moment:  24%|██▍       | 17/70 [00:08<00:27,  1.96it/s]Please wait for a moment:  26%|██▌       | 18/70 [00:08<00:25,  2.03it/s]Please wait for a moment:  27%|██▋       | 19/70 [00:09<00:25,  2.03it/s]Please wait for a moment:  29%|██▊       | 20/70 [00:09<00:24,  2.08it/s]Please wait for a moment:  30%|███       | 21/70 [00:09<00:23,  2.09it/s]Please wait for a moment:  31%|███▏      | 22/70 [00:10<00:22,  2.12it/s]Please wait for a moment:  33%|███▎      | 23/70 [00:10<00:22,  2.08it/s]Please wait for a moment:  34%|███▍      | 24/70 [00:11<00:21,  2.10it/s]Please wait for a moment:  36%|███▌      | 25/70 [00:11<00:21,  2.12it/s]Please wait for a moment:  37%|███▋      | 26/70 [00:12<00:20,  2.13it/s]Please wait for a moment:  39%|███▊      | 27/70 [00:12<00:20,  2.12it/s]Please wait for a moment:  40%|████      | 28/70 [00:13<00:19,  2.13it/s]Please wait for a moment:  41%|████▏     | 29/70 [00:13<00:19,  2.11it/s]Please wait for a moment:  43%|████▎     | 30/70 [00:14<00:18,  2.11it/s]Please wait for a moment:  44%|████▍     | 31/70 [00:15<00:22,  1.70it/s]Please wait for a moment:  46%|████▌     | 32/70 [00:15<00:20,  1.82it/s]Please wait for a moment:  47%|████▋     | 33/70 [00:16<00:19,  1.91it/s]Please wait for a moment:  49%|████▊     | 34/70 [00:16<00:18,  1.97it/s]Please wait for a moment:  50%|█████     | 35/70 [00:16<00:17,  2.04it/s]Please wait for a moment:  51%|█████▏    | 36/70 [00:17<00:16,  2.07it/s]Please wait for a moment:  53%|█████▎    | 37/70 [00:17<00:15,  2.09it/s]Please wait for a moment:  54%|█████▍    | 38/70 [00:18<00:20,  1.56it/s]Please wait for a moment:  56%|█████▌    | 39/70 [00:19<00:18,  1.72it/s]Please wait for a moment:  57%|█████▋    | 40/70 [00:19<00:16,  1.83it/s]Please wait for a moment:  59%|█████▊    | 41/70 [00:20<00:17,  1.67it/s]Please wait for a moment:  60%|██████    | 42/70 [00:21<00:19,  1.40it/s]Please wait for a moment:  61%|██████▏   | 43/70 [00:21<00:17,  1.57it/s]Please wait for a moment:  63%|██████▎   | 44/70 [00:22<00:15,  1.72it/s]Please wait for a moment:  64%|██████▍   | 45/70 [00:22<00:13,  1.82it/s]Please wait for a moment:  66%|██████▌   | 46/70 [00:23<00:12,  1.92it/s]Please wait for a moment:  67%|██████▋   | 47/70 [00:23<00:11,  1.97it/s]Please wait for a moment:  69%|██████▊   | 48/70 [00:24<00:10,  2.01it/s]Please wait for a moment:  70%|███████   | 49/70 [00:24<00:10,  2.03it/s]Please wait for a moment:  71%|███████▏  | 50/70 [00:25<00:09,  2.08it/s]Please wait for a moment:  73%|███████▎  | 51/70 [00:25<00:09,  2.10it/s]Please wait for a moment:  74%|███████▍  | 52/70 [00:26<00:08,  2.11it/s]Please wait for a moment:  76%|███████▌  | 53/70 [00:26<00:08,  2.05it/s]Please wait for a moment:  77%|███████▋  | 54/70 [00:27<00:07,  2.08it/s]Please wait for a moment:  79%|███████▊  | 55/70 [00:27<00:07,  2.12it/s]Please wait for a moment:  80%|████████  | 56/70 [00:28<00:06,  2.14it/s]Please wait for a moment:  81%|████████▏ | 57/70 [00:28<00:05,  2.17it/s]Please wait for a moment:  83%|████████▎ | 58/70 [00:28<00:05,  2.17it/s]Please wait for a moment:  84%|████████▍ | 59/70 [00:29<00:05,  2.19it/s]Please wait for a moment:  86%|████████▌ | 60/70 [00:29<00:04,  2.16it/s]Please wait for a moment:  87%|████████▋ | 61/70 [00:30<00:04,  2.15it/s]Please wait for a moment:  89%|████████▊ | 62/70 [00:30<00:03,  2.14it/s]Please wait for a moment:  90%|█████████ | 63/70 [00:31<00:03,  2.14it/s]Please wait for a moment:  91%|█████████▏| 64/70 [00:32<00:03,  1.75it/s]Please wait for a moment:  93%|█████████▎| 65/70 [00:32<00:02,  1.88it/s]Please wait for a moment:  94%|█████████▍| 66/70 [00:33<00:02,  1.94it/s]Please wait for a moment:  96%|█████████▌| 67/70 [00:33<00:01,  2.01it/s]Please wait for a moment:  97%|█████████▋| 68/70 [00:33<00:00,  2.05it/s]Please wait for a moment:  99%|█████████▊| 69/70 [00:34<00:00,  2.09it/s]Please wait for a moment: 100%|██████████| 70/70 [00:34<00:00,  2.24it/s]                                                                           0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [00:00<00:00,  4.91it/s] 50%|█████     | 2/4 [00:00<00:00,  5.27it/s] 75%|███████▌  | 3/4 [00:00<00:00,  5.34it/s]100%|██████████| 4/4 [00:00<00:00,  5.42it/s]                                             [recommend] 行业 8 个，候选股 8 只（台账写入 16 条，2026-12-10）
+[recommend_review] 推荐对账 写入 0 条(到期 49)
+===== [19:31:51] 2/7 warm_fundamentals（估值/现金流/三表预热 → 财务体检） =====
+✓ 白银有色(sh601212)
+✓ 中国核建(sh601611)
+✓ 中核科技(sz000777)
+✓ 陕鼓动力(sh601369)
+✓ 三花智控(sz002050)
+✓ 永杉锂业(sh603399)
+✓ 晶澳科技(sz002459)
+✓ 紫金矿业(sh601899)
+
+完成 8 只，失败 0：[]
+===== [19:31:54] 3/7 judge_trend --watch（自选池批量判定） =====
+  经营现金流/净利润            1.14倍   >1 说明利润真变成了钱
+
+依据:
+  · 区间涨幅 -5.9%，其中业绩 +20.8%、估值 -22.1%（业绩占 -312%）
+
+失效条件:
+  · 业绩在涨、股价在跌(杀估值):基本面延续则属估值修复,业绩转弱则转双杀
+==============================================================================
+===== [19:32:03] 4/7 signal_study --watch（形态胜率统计） =====
+MA金叉              4294   46.5%    +0.37%   48.2%    +0.56%   50.3%    +0.91%
+
+与基准的差(5 日):
+  早晨之星           胜率  49.4%  较基准  +0.6pp  n=2492  参考
+  长上影            胜率  49.3%  较基准  +0.5pp  n=7743  参考
+  看跌吞没           胜率  49.2%  较基准  +0.3pp  n=7391  参考
+  看涨吞没           胜率  49.0%  较基准  +0.2pp  n=8286  参考
+  MA金叉           胜率  48.2%  较基准  -0.6pp  n=4294  无明显优势
+  均线多头           胜率  48.0%  较基准  -0.8pp  n=29790 无明显优势
+  三连阳            胜率  48.0%  较基准  -0.8pp  n=14513 无明显优势
+  缩量回踩           胜率  46.7%  较基准  -2.1pp  n=9069  无明显优势
+  十字星            胜率  46.6%  较基准  -2.2pp  n=16415 无明显优势
+  放量突破           胜率  46.5%  较基准  -2.3pp  n=5176  无明显优势
+  锤子线            胜率  45.7%  较基准  -3.1pp  n=1154  无明显优势
+
+已写入 _signal_stats.json: 供页面打标引用(基准 5 日 48.8%)
+===== [19:32:07] 5/7 fetch_news（三源快讯 + 公告，覆盖持仓+自选） =====
+快讯原始 240 条
+自选个股新闻 354 条(自选 50 只)
+公告 18 条(只留自选相关)
+去重后 560 条(去掉重复 52)，用时 24.2s
+行业分布: 未归类:125, 电子:71, 有色金属:56, 机械设备:39, 计算机:29, 绿色电力:22, 汽车:22, 医药生物:20
+已写入 /Users/apple/Projects/quant-projects/quant-framework/data/cache/news_latest.json
+===== [19:32:34] 6/7 recommend_report（对账报表） =====
+对账明细 260 条 · 数据截至 2026-12-10
+  行业 T+5  n=50  命中率 70.0% 超额+0.96% IC=0.058 分组差+0.57pp
+  行业 T+10 n=24  命中率 70.8% 超额+0.43% IC=0.037 分组差-0.79pp
+  行业 T+20 n=24  命中率 41.7% 超额-1.20% IC=0.215 分组差+2.99pp
+  个股 T+5  n=80  命中率 35.0% 超额-1.16% IC=-0.508 分组差-6.18pp
+  个股 T+10 n=41  命中率 61.0% 超额+0.66% IC=-0.25 分组差+0.30pp
+  个股 T+20 n=41  命中率 75.6% 超额+5.70% IC=0.226 分组差+10.32pp
+报表: /Users/apple/Projects/quant-projects/quant-framework/data/growth/recommend_report_2026-12-10.md
+明细: /Users/apple/Projects/quant-projects/quant-framework/data/growth/recommend_report_2026-12-10.csv
+===== [19:32:37] 7/7 selfcheck（数据健康闸门，FAIL 则退出码非 0） =====
+[selfcheck] 最近交易日 2026-12-10
+
+  ✓ 01 快照日落在交易日上      PASS 2026-12-10
+  ✓ 02 对账日也是交易日       PASS 9 个日期全部合规
+  ✓ 03 推荐台账当日落库       PASS 2026-12-10 16 条
+  ✓ 04 判定/风险覆盖率       PASS 判定 50/50（100%）、风险 50/50（100%），下限 90%
+  ✓ 05 行情新鲜度          PASS 50 只均不落后于 1 个交易日
+  ✓ 06 持仓个股财务缓存       PASS 8/8 有估值/三表缓存
+  ✓ 07 无孤儿持仓文件        PASS demo 下 CSV 与账号一一对应
+  ✓ 08 行情口径一致         PASS data_end = 2026-12-10
+  ✓ 09 估值缓存新鲜度        PASS 8 只均 ≤2 日
+
+  合计 9 条：PASS 9 / WARN 0 / FAIL 0
+===== [19:32:40] 全部完成 =====
+日志: /Users/apple/quant-projects/reports/refresh_20261210_1834.log
+✅ 数据闸门通过
