@@ -1153,3 +1153,4 @@ MA金叉              4297   46.5%    +0.38%   48.2%    +0.57%   50.3%    +0.92%
 ===== [18:40:10] 全部完成 =====
 日志: /Users/apple/quant-projects/reports/refresh_20261214_1830.log
 ✅ 数据闸门通过
+===== [18:33:06] 1/7 daily_snapshot --task all（刷行情→入库→判定对账→推荐→推荐对账） 清单: data/demo/holdings_e834c5759a3d4443.csv + data/demo/watch_e834c5759a3d4443.csv =====
