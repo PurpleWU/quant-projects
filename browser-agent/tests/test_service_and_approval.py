@@ -124,6 +124,22 @@ def test_approved_write_action_executes_only_with_whitelist():
     assert not any("动作被拦截" in b for b in final2["blocked"])
 
 
+def test_manager_from_env_uses_policy_and_fake_browser(monkeypatch):
+    from browser_agent.service import manager_from_env
+
+    monkeypatch.setenv("BROWSER_AGENT_BROWSER", "fake")
+    monkeypatch.setenv("BROWSER_ALLOWED_DOMAINS", "example.com, notice.example.com")
+    monkeypatch.delenv("GUI_PLUS_ENDPOINT", raising=False)
+    mgr = manager_from_env(background=False)
+    assert mgr._background is False
+    assert mgr._policy.allowed_domains == ("example.com", "notice.example.com")
+    out = call_tool(mgr, "browser_task_submit", {
+        "task": "x", "subtasks": [{"platform": "p", "url": "https://evil.org/a"}],
+    })["structuredContent"]
+    res = call_tool(mgr, "browser_task_result", {"task_id": out["task_id"]})["structuredContent"]
+    assert any("URL 被拦截" in b for b in res["result"]["blocked"])
+
+
 def test_task_manager_approval_mode_requires_explicit_actions():
     mgr = _manager()
     bad = call_tool(mgr, "browser_task_submit", {

@@ -88,6 +88,8 @@ class TaskManager:
     ):
         self.tasks: dict[str, dict[str, Any]] = {}
         self._lock = threading.Lock()
+        # 2C2GB 服务器同一时间只跑一个浏览器会话：后台任务在此锁上排队
+        self._run_lock = threading.Lock()
         self._browser_factory = browser_factory
         self._policy = policy or Policy()
         self._gui_plus = gui_plus
@@ -122,42 +124,44 @@ class TaskManager:
             self.tasks[task_id] = record
 
         def _run() -> None:
-            record["status"] = "running"
-            browser = None
-            try:
-                policy = (
-                    self._policy.allow_domains(allowed_domains)
-                    if allowed_domains else self._policy
-                )
-                if record["approved_actions"]:
-                    policy = policy.with_approvals(record["approved_actions"])
-                browser = self._browser_factory() if self._browser_factory else None
-                final = run_task(
-                    task, subtasks, schema=schema, browser=browser, policy=policy,
-                    gui_plus=self._gui_plus,
-                    budget={**self._budget, **(budget or {})},
-                )
-                record["result"] = {
-                    "ok": bool(final.get("ok")),
-                    "report": final.get("report") or "",
-                    "evidence": final.get("evidence") or [],
-                    "conflicts": final.get("conflicts") or [],
-                    "errors": final.get("errors") or [],
-                    "blocked": final.get("blocked") or [],
-                    "steps": final.get("steps", 0),
-                    "stopped_reason": final.get("stopped_reason") or "",
-                    "approvals": record["approved_actions"],
-                }
-                record["status"] = "done"
-            except Exception as exc:  # noqa: BLE001 任务失败要落到状态里
-                record["result"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
-                record["status"] = "failed"
-            finally:
+            # 串行执行：高峰期后续任务保持 queued，避免多开 Chromium 打爆 2GB 内存
+            with self._run_lock:
+                record["status"] = "running"
+                browser = None
                 try:
-                    if browser is not None:
-                        browser.close()
-                except Exception:  # noqa: BLE001
-                    pass
+                    policy = (
+                        self._policy.allow_domains(allowed_domains)
+                        if allowed_domains else self._policy
+                    )
+                    if record["approved_actions"]:
+                        policy = policy.with_approvals(record["approved_actions"])
+                    browser = self._browser_factory() if self._browser_factory else None
+                    final = run_task(
+                        task, subtasks, schema=schema, browser=browser, policy=policy,
+                        gui_plus=self._gui_plus,
+                        budget={**self._budget, **(budget or {})},
+                    )
+                    record["result"] = {
+                        "ok": bool(final.get("ok")),
+                        "report": final.get("report") or "",
+                        "evidence": final.get("evidence") or [],
+                        "conflicts": final.get("conflicts") or [],
+                        "errors": final.get("errors") or [],
+                        "blocked": final.get("blocked") or [],
+                        "steps": final.get("steps", 0),
+                        "stopped_reason": final.get("stopped_reason") or "",
+                        "approvals": record["approved_actions"],
+                    }
+                    record["status"] = "done"
+                except Exception as exc:  # noqa: BLE001 任务失败要落到状态里
+                    record["result"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                    record["status"] = "failed"
+                finally:
+                    try:
+                        if browser is not None:
+                            browser.close()
+                    except Exception:  # noqa: BLE001
+                        pass
 
         if self._background:
             threading.Thread(target=_run, daemon=True).start()

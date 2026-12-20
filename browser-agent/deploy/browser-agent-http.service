@@ -1,0 +1,21 @@
+[Unit]
+Description=browser-agent HTTP task service (readonly MVP)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/browser-agent
+EnvironmentFile=/opt/browser-agent/env
+ExecStart=/opt/browser-agent/.venv/bin/python -m browser_agent.service
+Restart=on-failure
+RestartSec=5
+# 2C2GB 服务器：单实例 + 单浏览器会话（TaskManager 内部串行队列）+ 内存上限
+MemoryMax=768M
+CPUQuota=100%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/browser-agent/data
+
+[Install]
+WantedBy=multi-user.target

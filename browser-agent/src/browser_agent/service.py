@@ -119,6 +119,43 @@ def make_server(
     return server
 
 
+def manager_from_env(*, background: bool = True) -> TaskManager:
+    """按环境变量组装生产 TaskManager：真实 Playwright 浏览器 + 策略 + 可选视觉兜底。
+
+    环境变量：
+      BROWSER_AGENT_BROWSER=playwright|fake（默认 playwright）
+      BROWSER_ALLOWED_DOMAINS=逗号分隔域名白名单（空=允许公网但拦截内网）
+      BROWSER_TIMEOUT_MS=单页超时（默认 15000）
+      GUI_PLUS_ENDPOINT / GUI_PLUS_TOKEN（可选视觉兜底）
+    """
+    from .browser import FakeBrowser, PlaywrightBrowser
+    from .gui_plus import HttpGuiPlus
+    from .policy import Policy
+
+    domains = [d.strip() for d in os.getenv("BROWSER_ALLOWED_DOMAINS", "").split(",") if d.strip()]
+    policy = Policy(allowed_domains=domains, resolve_dns=True)
+    kind = os.getenv("BROWSER_AGENT_BROWSER", "playwright").strip().lower()
+    if kind == "fake":
+        factory = lambda: FakeBrowser()  # noqa: E731
+    else:
+        try:
+            timeout_ms = max(3000, int(os.getenv("BROWSER_TIMEOUT_MS", "15000")))
+        except ValueError:
+            timeout_ms = 15000
+        factory = lambda: PlaywrightBrowser(headless=True, timeout_ms=timeout_ms)  # noqa: E731
+    gui_endpoint = os.getenv("GUI_PLUS_ENDPOINT", "").strip()
+    gui_plus = (
+        HttpGuiPlus(gui_endpoint, os.getenv("GUI_PLUS_TOKEN", ""))
+        if gui_endpoint else None
+    )
+    return TaskManager(
+        browser_factory=factory,
+        policy=policy,
+        gui_plus=gui_plus,
+        background=background,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="browser-agent HTTP 任务服务")
     ap.add_argument("--host", default=os.getenv("BROWSER_AGENT_HOST", "127.0.0.1"))
@@ -126,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     token = os.getenv("BROWSER_AGENT_TOKEN", "")
     background = os.getenv("BROWSER_AGENT_BACKGROUND", "1") not in ("0", "false", "off")
-    manager = TaskManager(background=background)
+    manager = manager_from_env(background=background)
     server = make_server(manager, host=args.host, port=args.port, token=token)
     print(f"[browser-agent] http listening on {args.host}:{server.server_address[1]}",
           file=sys.stderr)
