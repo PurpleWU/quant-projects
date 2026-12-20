@@ -1,0 +1,23 @@
+{
+  "symbol": "sh600519",
+  "day": "2026-12-18",
+  "view": "",
+  "confidence": "",
+  "reasoning": "",
+  "report_path": "/Users/apple/Projects/quant-projects/reports/agent/20261220_2048_sh600519.md",
+  "name": "",
+  "agent": "invest-agent",
+  "created_at": "2026-12-20T20:48:32",
+  "verified": true,
+  "grounding": {
+    "checked": 28,
+    "supported": 24,
+    "coverage": 0.8571,
+    "unsupported": [
+      "1455.78",
+      "1637.76",
+      "1",
+      "1474.62"
+    ]
+  }
+}
