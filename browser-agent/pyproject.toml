@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-agent"
+version = "0.1.0"
+description = "只读优先的通用浏览器自动化智能体（LangGraph 编排 + Playwright 执行 + gui-plus 视觉兜底 + MCP 工具）"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40"]
+graph = ["langgraph>=0.2"]
+mcp = ["mcp>=1.0"]
+http = ["fastapi>=0.115", "uvicorn>=0.30"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
