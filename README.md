@@ -14,6 +14,21 @@
 | `reports/` | 交易计划、复盘、周报 |
 | `logs/` | 运行日志（不入 git） |
 
+## 每日自动任务（launchd）
+
+| 时点 | 任务 | 干什么 | 日志 |
+|---|---|---|---|
+| 18:30 | `com.qframe.refresh` → `scripts/refresh_all.sh` | 刷行情 → 判定/风险/形态入库 → 对账 → 推荐 → 报表 → selfcheck | `reports/refresh_*.log` |
+| 19:30 | `com.qframe.agentloop` → `scripts/agent_loop.sh` | Agent 观点闭环：6 只标的出简报 → 写 `agent_view` 台账 → T+5/10/20 对账 → 记分卡 | `reports/agent_loop_*.log` |
+
+```bash
+launchctl list | grep qframe          # 看两个任务是否在册
+bash scripts/agent_loop.sh            # 手动补跑一轮（非交易日加 AGENT_LOOP_FORCE=1）
+```
+
+**Agent 观点闭环的完整说明（口径、命令、换机器安装、排错）见 [AGENT_LOOP.md](AGENT_LOOP.md)**；
+最新结果看 [reports/agent_scorecard.md](reports/agent_scorecard.md)。
+
 ## 起步建议
 
 - 数据源：`akshare`（免 token，A股/ETF 日线）、`tushare`（需 token，数据更全）

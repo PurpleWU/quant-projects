@@ -21,3 +21,7 @@ venv/
 .*_login.txt
 login*.txt
 reports/*_login.txt
+
+# Agent 观点闭环的运行日志（每天一个，只留本地；记分卡 md 仍入库）
+reports/agent_loop_*.log
+reports/launchd_agentloop.*.log
