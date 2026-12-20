@@ -74,6 +74,28 @@ curl -s http://127.0.0.1:8780/tasks/<task_id> -H "X-Internal-Token: change-me"
 - `GET /health`、`POST /tasks`、`GET /tasks/<task_id>`；配置 `BROWSER_AGENT_TOKEN` 后校验 `X-Internal-Token`。
 - 默认后台线程执行任务，适合轮询状态；不配置 token 时仅建议监听 127.0.0.1。
 
+## 生产部署（2C2GB 服务器）
+
+当前线上部署方式（OpenCloudOS 9，`/opt/browser-agent`，systemd 服务 `browser-agent-http.service`）：
+
+```bash
+# 1) 代码同步到 /opt/browser-agent，创建 venv 并安装
+python3 -m venv .venv && .venv/bin/pip install -e '.[browser]'
+# 2) 安装 Chromium（国内服务器建议走镜像；已知依赖：mesa-libgbm alsa-lib）
+dnf install -y mesa-libgbm alsa-lib
+PLAYWRIGHT_BROWSERS_PATH=/opt/browser-agent/.cache/ms-playwright \
+  PLAYWRIGHT_DOWNLOAD_HOST=https://cdn.npmmirror.com/binaries/playwright \
+  .venv/bin/playwright install chromium
+# 3) 环境变量（600 权限）：BROWSER_AGENT_TOKEN / BROWSER_ALLOWED_DOMAINS / PLAYWRIGHT_BROWSERS_PATH
+# 4) 安装 deploy/browser-agent-http.service 并启用
+cp deploy/browser-agent-http.service /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now browser-agent-http.service
+curl -s http://127.0.0.1:8780/health
+```
+
+- 服务只监听 `127.0.0.1:8780`，请求需带 `X-Internal-Token`；TaskManager 内部串行队列，同一时间只跑一个 Chromium 会话，unit 限制 `MemoryMax=768M / CPUQuota=100%`。
+- 线上实测：真实 Playwright 打开 `https://example.com/` 成功返回标题与正文证据；提交 `http://127.0.0.1:8765/...` 被 SSRF 策略拦截；空闲内存约 53MB、峰值约 218MB。
+
 ## Docker
 
 ```bash

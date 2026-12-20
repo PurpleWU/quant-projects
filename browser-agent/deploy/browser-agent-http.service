@@ -15,6 +15,10 @@ CPUQuota=100%
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
+# Chromium/Playwright 需要可写临时目录与 HOME（截图/下载/状态文件）
+PrivateTmp=true
+Environment=HOME=/opt/browser-agent/data
+Environment=XDG_CACHE_HOME=/opt/browser-agent/data/.cache
 ReadWritePaths=/opt/browser-agent/data
 
 [Install]
