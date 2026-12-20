@@ -115,5 +115,15 @@ class Policy:
         return Policy(
             allowed_domains=tuple(domains),
             allow_private_networks=self.allow_private_networks,
+            approved_writes=set(self.approved_writes),
+            resolve_dns=self.resolve_dns,
+        )
+
+    def with_approvals(self, actions: Iterable[str]) -> "Policy":
+        """返回带人工审批通过动作集合的新策略（只允许明确列出的写动作）。"""
+        return Policy(
+            allowed_domains=self.allowed_domains,
+            allow_private_networks=self.allow_private_networks,
+            approved_writes=set(self.approved_writes) | {str(a).lower() for a in actions if a},
             resolve_dns=self.resolve_dns,
         )

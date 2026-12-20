@@ -50,9 +50,29 @@ playwright install chromium
 python -m browser_agent.mcp_server
 ```
 
-`browser_task_submit` 参数：`task`、`subtasks[{platform,url,actions?,schema?}]`、`schema`、`allowed_domains`、`mode`（仅 `readonly`）、`budget`。
+`browser_task_submit` 参数：`task`、`subtasks[{platform,url,actions?,schema?}]`、`schema`、`allowed_domains`、`mode`（`readonly` / `approved`）、`approved_actions`、`budget`。
 由 qframe / 其他 Agent 作为 MCP Client 调用；也可导入 `TaskManager` 在 Python 内直接调用。
-当前只支持只读模式：写操作（提交/下单/支付/登录）会被拒绝并记录到 `blocked`，后续接人工审批后放开。
+
+### 人工审批（写操作）
+
+- 默认 `mode=readonly`：`submit/post/publish/delete/trade/pay/login` 等写动作全部拦截并记入 `blocked`。
+- `mode=approved` 时必须显式提供 `approved_actions`（如 `["submit"]`），只有白名单里的动作会被执行，任务结果里回显 `approvals` 供审计；未列出的写动作仍然拒绝。
+- 端到端验证：未审批时 `FakeBrowser.actions` 不出现 `submit`；审批后执行且 `blocked` 无相关记录（见 `tests/test_service_and_approval.py`）。
+
+## HTTP 任务入口（标准库，无额外依赖）
+
+```bash
+BROWSER_AGENT_TOKEN=change-me python -m browser_agent.service --host 127.0.0.1 --port 8780
+
+curl -s http://127.0.0.1:8780/health
+curl -s -X POST http://127.0.0.1:8780/tasks -H "X-Internal-Token: change-me" \
+  -H "Content-Type: application/json" \
+  -d '{"task":"读取公告","subtasks":[{"platform":"notice","url":"https://example.com/a"}],"schema":["营业收入"]}'
+curl -s http://127.0.0.1:8780/tasks/<task_id> -H "X-Internal-Token: change-me"
+```
+
+- `GET /health`、`POST /tasks`、`GET /tasks/<task_id>`；配置 `BROWSER_AGENT_TOKEN` 后校验 `X-Internal-Token`。
+- 默认后台线程执行任务，适合轮询状态；不配置 token 时仅建议监听 127.0.0.1。
 
 ## Docker
 

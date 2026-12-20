@@ -42,6 +42,7 @@ class Browser(Protocol):
     def screenshot(self, path: str) -> str: ...
     def extract_table(self, selector: str = "") -> list[list[str]]: ...
     def download(self, selector: str, path: str) -> str: ...
+    def submit(self, selector: str) -> None: ...
     def close(self) -> None: ...
 
 
@@ -123,6 +124,10 @@ class FakeBrowser:
         self.actions.append(("download", selector))
         self.downloads.append(path)
         return path
+
+    def submit(self, selector: str) -> None:
+        """写操作：仅在策略明确审批后才会被 dispatch 调用。"""
+        self.actions.append(("submit", selector))
 
     def close(self) -> None:
         self.actions.append(("close", ""))
@@ -233,6 +238,11 @@ class PlaywrightBrowser:
             page.click(selector)
         dl.value.save_as(path)
         return path
+
+    def submit(self, selector: str) -> None:
+        page = self._ensure()
+        page.click(selector)
+        page.wait_for_timeout(300)
 
     def close(self) -> None:
         for obj in (self._context, self._browser):

@@ -43,7 +43,11 @@ TOOLS = [
                 },
                 "schema": {"type": "array", "items": {"type": "string"}},
                 "allowed_domains": {"type": "array", "items": {"type": "string"}},
-                "mode": {"type": "string", "enum": ["readonly"], "default": "readonly"},
+                "mode": {"type": "string", "enum": ["readonly", "approved"], "default": "readonly"},
+                "approved_actions": {
+                    "type": "array", "items": {"type": "string"},
+                    "description": "人工审批通过的写动作名（仅 mode=approved 时生效）",
+                },
                 "budget": {"type": "object"},
             },
             "required": ["task", "subtasks"],
@@ -94,9 +98,15 @@ class TaskManager:
                schema: list[str] | None = None,
                allowed_domains: list[str] | None = None,
                mode: str = "readonly",
+               approved_actions: list[str] | None = None,
                budget: dict[str, Any] | None = None) -> dict[str, Any]:
-        if (mode or "readonly").lower() != "readonly":
-            return {"ok": False, "error": "只读 MVP 仅支持 mode=readonly，写操作需要人工审批"}
+        mode_low = (mode or "readonly").lower()
+        if mode_low not in ("readonly", "approved"):
+            return {"ok": False,
+                    "error": "仅支持 mode=readonly 或 mode=approved（需显式 approved_actions）"}
+        approvals = [str(a).lower() for a in (approved_actions or []) if a]
+        if mode_low == "approved" and not approvals:
+            return {"ok": False, "error": "mode=approved 必须提供 approved_actions 白名单"}
         if not task or not isinstance(subtasks, list) or not subtasks:
             return {"ok": False, "error": "task 与 subtasks 不能为空"}
         task_id = "task_" + uuid.uuid4().hex[:12]
@@ -105,6 +115,7 @@ class TaskManager:
             "status": "queued",
             "created_at": time.time(),
             "task": task,
+            "approved_actions": approvals if mode_low == "approved" else [],
             "result": None,
         }
         with self._lock:
@@ -118,6 +129,8 @@ class TaskManager:
                     self._policy.allow_domains(allowed_domains)
                     if allowed_domains else self._policy
                 )
+                if record["approved_actions"]:
+                    policy = policy.with_approvals(record["approved_actions"])
                 browser = self._browser_factory() if self._browser_factory else None
                 final = run_task(
                     task, subtasks, schema=schema, browser=browser, policy=policy,
@@ -133,6 +146,7 @@ class TaskManager:
                     "blocked": final.get("blocked") or [],
                     "steps": final.get("steps", 0),
                     "stopped_reason": final.get("stopped_reason") or "",
+                    "approvals": record["approved_actions"],
                 }
                 record["status"] = "done"
             except Exception as exc:  # noqa: BLE001 任务失败要落到状态里
@@ -175,6 +189,7 @@ def call_tool(manager: TaskManager, name: str, arguments: dict[str, Any] | None)
             schema=args.get("schema") or [],
             allowed_domains=args.get("allowed_domains") or None,
             mode=str(args.get("mode") or "readonly"),
+            approved_actions=args.get("approved_actions") or None,
             budget=args.get("budget") or None,
         )
     elif name == "browser_task_status":

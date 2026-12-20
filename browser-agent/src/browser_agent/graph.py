@@ -197,6 +197,12 @@ def dispatch_node(state: AgentState, *, browser: Browser, policy: Policy) -> dic
                         snapshots[-1]["screenshot"] = path
                 elif name == "download":
                     browser.download(target, param or f"{platform}.bin")
+                elif name in ("submit", "post", "publish"):
+                    # 写动作：已通过 policy.check_action（审批白名单）才会走到这里
+                    if hasattr(browser, "submit"):
+                        browser.submit(target)
+                    else:
+                        browser.click(target)
                 elif name in ("open", "read_page"):
                     fresh = browser.open(target) if name == "open" else browser.read_page()
                     _record(fresh, platform, subtask)
