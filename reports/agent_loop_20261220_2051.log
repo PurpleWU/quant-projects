@@ -1,0 +1,27 @@
+===== [20:51:14] 0/4 交易日 2026-12-18（今天 2026-12-20）｜口径 AGENT_STANCE=commit =====
+===== [20:51:14] 1/4 刷新闭环标的行情（qframe 唯一事实源：6 只 + 基准 sh000300） =====
+[fetch] 行情刷新 6/6｜指数 2/2
+===== [20:51:15] 2/4 生成观点（清单 /Users/apple/Projects/quant-projects/scripts/agent_loop_symbols.txt，单只超时 480s） =====
+  · sh510300 沪深300 开始 20:51:15
+[台账] 已写入 qframe agent_view：sh510300 看空
+[完成] 报告已生成: /Users/apple/Projects/quant-projects/reports/agent/20261220_2051_sh510300.md
+  · sh518880 今日已有观点，跳过
+  · sh512480 半导体 开始 20:51:41
+[台账] 已写入 qframe agent_view：sh512480 看空
+[完成] 报告已生成: /Users/apple/Projects/quant-projects/reports/agent/20261220_2052_sh512480.md
+  · sz300750 宁德时代 开始 20:52:05
+[台账] 已写入 qframe agent_view：sz300750 看空
+[完成] 报告已生成: /Users/apple/Projects/quant-projects/reports/agent/20261220_2052_sz300750.md
+  · sh600519 今日已有观点，跳过
+  · sh601899 今日已有观点，跳过
+===== [20:52:35] 3/4 对账回填（T+5/10/20） =====
+T+5  到期   0 → 写入   0（数据不足跳过 0）
+T+10 到期   0 → 写入   0（数据不足跳过 0）
+T+20 到期   0 → 写入   0（数据不足跳过 0）
+===== [20:52:35] 4/4 记分卡 =====
+Agent 观点记分卡 · T+5
+  观点 6 | 方向性 5 | 已对账 0 | 待对账 5 | 震荡 1
+  方向命中率 - | 平均超额 - | 震荡命中率 -
+  样本不足：已对账方向性观点 0 条（门槛 20 条），当前只报数、不下结论。
+  已写入 /Users/apple/Projects/quant-projects/reports/agent_scorecard.md
+===== [20:52:35] 完成：生成 3 / 跳过 3 / 失败 0 =====

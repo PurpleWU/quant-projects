@@ -1,0 +1,25 @@
+{
+  "symbol": "sh600519",
+  "day": "2026-12-18",
+  "view": "看多",
+  "confidence": "中",
+  "reasoning": "均线多头排列且中期涨幅显著，今日放量反弹修复短期回调，但逼近前高且近期整体量能偏弱，突破仍需确认。若后续能有效站稳1532.34元前高，上行空间将进一步打开。",
+  "report_path": "/Users/apple/Projects/quant-projects/reports/agent/20261220_2050_sh600519.md",
+  "name": "",
+  "agent": "invest-agent",
+  "created_at": "2026-12-20T20:50:00",
+  "verified": true,
+  "grounding": {
+    "checked": 32,
+    "supported": 26,
+    "coverage": 0.8125,
+    "unsupported": [
+      "1500",
+      "1500",
+      "1455.78",
+      "1637.76",
+      "1",
+      "1500"
+    ]
+  }
+}

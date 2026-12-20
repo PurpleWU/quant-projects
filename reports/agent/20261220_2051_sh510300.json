@@ -1,0 +1,22 @@
+{
+  "symbol": "sh510300",
+  "day": "2026-12-18",
+  "view": "看空",
+  "confidence": "中",
+  "reasoning": "均线呈典型空头排列，中期趋势向下，且今日显著放量却收平盘，显示上方抛压沉重，反弹动能不足。短期虽有企稳迹象，但在未有效突破MA60前，反弹均视为下跌中继。",
+  "report_path": "/Users/apple/Projects/quant-projects/reports/agent/20261220_2051_sh510300.md",
+  "name": "",
+  "agent": "invest-agent",
+  "created_at": "2026-12-20T20:51:39",
+  "verified": true,
+  "grounding": {
+    "checked": 35,
+    "supported": 32,
+    "coverage": 0.9143,
+    "unsupported": [
+      "36.16",
+      "4.15",
+      "1"
+    ]
+  }
+}

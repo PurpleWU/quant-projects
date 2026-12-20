@@ -50,15 +50,21 @@ fi
 OK=0; FAIL=0; SKIP=0; GATE=0
 
 {
-  step "0/3 交易日 ${DAY}（今天 ${TODAY}）｜口径 AGENT_STANCE=$AGENT_STANCE"
+  step "0/4 交易日 ${DAY}（今天 ${TODAY}）｜口径 AGENT_STANCE=$AGENT_STANCE"
 
-  if [ "$DAY" != "$TODAY" ]; then
-    step "1/3 非交易日，跳过观点生成（清单 ${SYMBOLS}）"
+  if [ "$DAY" != "$TODAY" ] && [ "${AGENT_LOOP_FORCE:-0}" != "1" ]; then
+    step "1/4 非交易日，跳过观点生成（清单 ${SYMBOLS}；要补跑设 AGENT_LOOP_FORCE=1）"
   elif [ ! -f "$SYMBOLS" ]; then
-    step "1/3 ❌ 清单不存在：$SYMBOLS"
+    step "1/4 ❌ 清单不存在：$SYMBOLS"
     GATE=2
   else
-    step "1/3 生成观点（清单 $SYMBOLS，单只超时 ${TIMEOUT_SEC}s）"
+    step "1/4 刷新闭环标的行情（qframe 唯一事实源：6 只 + 基准 sh000300）"
+    # 行情统一由 qframe 刷：invest-agent 直接读这份缓存，保证与工作台、对账是同一个收盘价。
+    # 失败不阻断生成（invest-agent 自身还有缓存/东财/新浪三级降级）。
+    ( cd "$QF" && "$PY_QF" scripts/daily_snapshot.py --task fetch \
+        --csv data/demo/watch_agent_loop.csv ) || echo "  [警告] 行情刷新有失败，继续用现有缓存"
+
+    step "2/4 生成观点（清单 ${SYMBOLS}，单只超时 ${TIMEOUT_SEC}s）"
     while read -r sym kw _rest; do
       case "${sym:-}" in ""|\#*) continue ;; esac
       if [ ! -z "${1:-}" ] && [ "$sym" != "$1" ]; then continue; fi
@@ -85,16 +91,16 @@ OK=0; FAIL=0; SKIP=0; GATE=0
         echo "  ❌ $sym 超时（${TIMEOUT_SEC}s）"
         FAIL=$((FAIL + 1))
       else
-        echo "  ❌ $sym 失败（退出码 $rc）"
+        echo "  ❌ $sym 失败（退出码 ${rc}）"
         FAIL=$((FAIL + 1))
       fi
     done < "$SYMBOLS"
   fi
 
-  step "2/3 对账回填（T+5/10/20）"
+  step "3/4 对账回填（T+5/10/20）"
   ( cd "$QF" && "$PY_QF" -m qframe.review.agent_views fill ) || GATE=2
 
-  step "3/3 记分卡"
+  step "4/4 记分卡"
   ( cd "$QF" && "$PY_QF" scripts/agent_scorecard.py --horizon 5 \
       --out "$REPORTS/agent_scorecard.md" ) || GATE=2
 

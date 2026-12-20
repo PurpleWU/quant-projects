@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.qframe.agentloop</string>
+
+  <!-- 每天 19:30 跑 Agent 观点闭环：生成观点 → 写台账 → T+5/10/20 对账 → 记分卡。
+       放在 18:30 的 com.qframe.refresh 之后，保证读到当天已刷新的行情缓存。
+       非交易日由脚本自己跳过生成，只做对账。 -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/apple/Projects/quant-projects/scripts/agent_loop.sh</string>
+  </array>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>19</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/apple/Projects/quant-projects</string>
+
+  <!-- 睡眠错过时点后唤醒补跑；首次加载不补跑（避免装机当天就烧一轮 token） -->
+  <key>RunAtLoad</key>
+  <false/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/apple/Projects/quant-projects/reports/launchd_agentloop.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/apple/Projects/quant-projects/reports/launchd_agentloop.err.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/apple/.hermes/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>NO_PROXY</key>
+    <string>*</string>
+    <key>LANG</key>
+    <string>zh_CN.UTF-8</string>
+    <key>AGENT_STANCE</key>
+    <string>commit</string>
+  </dict>
+
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+</dict>
+</plist>

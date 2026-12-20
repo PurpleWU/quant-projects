@@ -1,0 +1,20 @@
+{
+  "symbol": "sh512480",
+  "day": "2026-12-18",
+  "view": "看空",
+  "confidence": "中",
+  "reasoning": "价格受制于MA60且短期反弹后缩量连阴，上攻动能衰竭，大概率向下回踩支撑。中长期下跌趋势未改，短期均线纠缠且缺乏量能配合，向下变盘风险较大。",
+  "report_path": "/Users/apple/Projects/quant-projects/reports/agent/20261220_2052_sh512480.md",
+  "name": "",
+  "agent": "invest-agent",
+  "created_at": "2026-12-20T20:52:04",
+  "verified": true,
+  "grounding": {
+    "checked": 26,
+    "supported": 25,
+    "coverage": 0.9615,
+    "unsupported": [
+      "0.810"
+    ]
+  }
+}
