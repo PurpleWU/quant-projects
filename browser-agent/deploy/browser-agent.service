@@ -1,0 +1,21 @@
+[Unit]
+Description=browser-agent MCP stdio service (readonly MVP)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/browser-agent
+EnvironmentFile=-/opt/browser-agent/env
+ExecStart=/opt/browser-agent/.venv/bin/python -m browser_agent.mcp_server
+Restart=on-failure
+RestartSec=5
+# 资源限制：2C2GB 服务器仅允许单实例、单浏览器会话
+MemoryMax=768M
+CPUQuota=100%
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/browser-agent/data
+
+[Install]
+WantedBy=multi-user.target

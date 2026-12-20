@@ -1,0 +1,24 @@
+services:
+  browser-agent:
+    build: .
+    image: browser-agent:0.1
+    stdin_open: true
+    tty: false
+    read_only: true
+    tmpfs:
+      - /tmp/ba:size=128m
+    volumes:
+      - ./data/evidence:/data/evidence
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 768m
+    cpus: 1.0
+    environment:
+      # 仅在启用视觉兜底时配置；不要把真实 Key 写进仓库
+      GUI_PLUS_ENDPOINT: ""
+      GUI_PLUS_TOKEN: ""
+      # 可选的域名白名单（逗号分隔），默认空表示仅拦截内网地址
+      BROWSER_ALLOWED_DOMAINS: ""

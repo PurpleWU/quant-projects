@@ -42,6 +42,7 @@ class AgentState(TypedDict, total=False):
     action_history: list[str]
     page_hashes: list[str]
     evidence: list[dict[str, Any]]
+    page_snapshots: list[dict[str, Any]]
     facts: list[dict[str, Any]]
     conflicts: list[dict[str, Any]]
     errors: list[str]
@@ -79,6 +80,7 @@ def new_state(
         "action_history": [],
         "page_hashes": [],
         "evidence": [],
+        "page_snapshots": [],
         "facts": [],
         "conflicts": [],
         "errors": [],
