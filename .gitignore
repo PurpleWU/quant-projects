@@ -17,6 +17,9 @@ venv/
 
 # macOS
 .DS_Store
+# 密钥目录（DeepSeek 等 API key 放在 quant-framework/data/secrets/llm.json）
+**/secrets/
+**/*secret*.json
 # 账号密码等凭据，永不入库
 .*_login.txt
 login*.txt
