@@ -170,18 +170,20 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <a href="#ch1"><span class="n">01</span><span class="dot"></span>这张图的读法</a>
   <a href="#ch2"><span class="n">02</span><span class="dot"></span>功能反查总表</a>
   <a href="#chflow"><span class="n">03</span><span class="dot"></span>功能流程图</a>
-  <a href="#ch3"><span class="n">04</span><span class="dot"></span>金融常识 → 对账与风控</a>
-  <a href="#ch4"><span class="n">05</span><span class="dot"></span>数据工程 → 快照与新鲜度</a>
-  <a href="#ch5"><span class="n">06</span><span class="dot"></span>统计验证 → 回测与剔除</a>
-  <a href="#ch6"><span class="n">07</span><span class="dot"></span>Agent 基础 → 观点生成</a>
-  <a href="#ch7"><span class="n">08</span><span class="dot"></span>RAG → 研报问答</a>
-  <a href="#ch8"><span class="n">09</span><span class="dot"></span>MCP → 对外给别人用</a>
-  <a href="#ch9"><span class="n">10</span><span class="dot"></span>多层编排 → 快答与深研</a>
-  <a href="#ch10"><span class="n">11</span><span class="dot"></span>评测 → 台账与记分卡</a>
-  <a href="#ch11"><span class="n">12</span><span class="dot"></span>产品思维 → 分层与边界</a>
-  <a href="#ch12"><span class="n">13</span><span class="dot"></span>工程交付 → 页面与上线</a>
-  <a href="#ch13"><span class="n">14</span><span class="dot"></span>术语总表（带用途）</a>
-  <a href="#ch14"><span class="n">15</span><span class="dot"></span>面试八问</a>
+  <a href="#chagent"><span class="n">04</span><span class="dot"></span>Agent 开发知识点</a>
+  <a href="#chstack"><span class="n">05</span><span class="dot"></span>技术栈明细</a>
+  <a href="#ch3"><span class="n">06</span><span class="dot"></span>金融常识 → 对账与风控</a>
+  <a href="#ch4"><span class="n">07</span><span class="dot"></span>数据工程 → 快照与新鲜度</a>
+  <a href="#ch5"><span class="n">08</span><span class="dot"></span>统计验证 → 回测与剔除</a>
+  <a href="#ch6"><span class="n">09</span><span class="dot"></span>Agent 基础 → 观点生成</a>
+  <a href="#ch7"><span class="n">10</span><span class="dot"></span>RAG → 研报问答</a>
+  <a href="#ch8"><span class="n">11</span><span class="dot"></span>MCP → 对外给别人用</a>
+  <a href="#ch9"><span class="n">12</span><span class="dot"></span>多层编排 → 快答与深研</a>
+  <a href="#ch10"><span class="n">13</span><span class="dot"></span>评测 → 台账与记分卡</a>
+  <a href="#ch11"><span class="n">14</span><span class="dot"></span>产品思维 → 分层与边界</a>
+  <a href="#ch12"><span class="n">15</span><span class="dot"></span>工程交付 → 页面与上线</a>
+  <a href="#ch13"><span class="n">16</span><span class="dot"></span>术语总表（带用途）</a>
+  <a href="#ch14"><span class="n">17</span><span class="dot"></span>面试八问</a>
 </nav>
 
 <main id="main">
@@ -270,6 +272,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>A · 观点生成闭环（invest-agent + agent_loop.sh）</h3>
     <p class="sub">每天 19:30 自动跑，四步：刷行情 → 出观点 → 对账 → 记分卡。核心是"先生成、后校验、再入账"，任何一步失败都不污染台账。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">状态图编排</span><span class="chip">共享状态</span><span class="chip">条件边</span><span class="chip">结构化输出</span><span class="chip">数字校验</span><span class="chip">幂等写入</span><span class="chip">超时控制</span><span class="chip">定时调度</span><span class="chip">线上对账</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>触发</b><small>定时器到点调用闭环脚本；也可以手动跑，非交易日加 FORCE 补跑</small><span class="f">com.qframe.agentloop.plist · scripts/agent_loop.sh</span></div></div>
       <div class="a"></div>
@@ -305,6 +308,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>B · 研报问答（RAG：rag-agent）</h3>
     <p class="sub">两条路：能直接答的不花一分钱，要检索的必须带出处。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">切块重叠</span><span class="chip">向量检索</span><span class="chip">重排</span><span class="chip">引用出处</span><span class="chip">拒答护栏</span><span class="chip">FAQ 直答</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>问题进来</b><small>先做归一（去口语、补标的）</small></div></div>
       <div class="a"></div>
@@ -327,6 +331,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>C · 行情快问快答（fc-data-assistant）</h3>
     <p class="sub">模型不自己算数，它只决定"该查什么"，数字全部由工具返回。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">Function Calling</span><span class="chip">工具描述</span><span class="chip">参数纠错</span><span class="chip">循环上限</span><span class="chip">结果回填</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>问题进来</b><small>例如"茅台近 20 日均线拐头了吗"</small></div></div>
       <div class="a"></div>
@@ -347,6 +352,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>D · 对外提供工具（MCP：invest-mcp）</h3>
     <p class="sub">不是我给你写对接代码，而是客户端自己来读我的能力清单。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">协议握手</span><span class="chip">能力自描述</span><span class="chip">工具 schema</span><span class="chip">只读最小权限</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>客户端启动 server</b><small>Cursor / Cherry Studio 里配置一行命令就能接上</small><span class="f">python -m invest_mcp.server</span></div></div>
       <div class="a"></div>
@@ -365,6 +371,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>E · 难度路由（hybrid-advisor）</h3>
     <p class="sub">同一个入口，两条速度差 47 倍的路。路由错了整条链白跑，所以单独评测（20/20）。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">分层路由</span><span class="chip">反应式 vs 深思</span><span class="chip">延迟预算</span><span class="chip">成本分流</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>问题进来</b><small>统一入口，用户不需要知道背后有几层</small></div></div>
       <div class="a"></div>
@@ -382,6 +389,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>F · 对账与记分卡（评测的主链路）</h3>
     <p class="sub">这套系统唯一"自己判自己"的地方。三道闸：中性带、最小样本、区间。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">线上评测</span><span class="chip">中性带</span><span class="chip">最小样本</span><span class="chip">Wilson 区间</span><span class="chip">可重复口径</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>读台账</b><small>每条记录四要素：标的、日期、方向、把握</small><span class="f">agent_view 表</span></div></div>
       <div class="a"></div>
@@ -402,6 +410,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>G · 每日行情快照（数据层）</h3>
     <p class="sub">页面永远读本地库，不现场拉接口。这是"毫秒级打开"和"数字可复现"的前提。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">数据契约</span><span class="chip">缓存降级</span><span class="chip">时点正确</span><span class="chip">新鲜度标注</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>18:30 定时触发</b><small>收盘后固定时刻，早于 19:30 的观点生成</small><span class="f">com.qframe.refresh.plist</span></div></div>
       <div class="a"></div>
@@ -420,6 +429,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="fx">
     <h3>H · 一条命令上线（部署）</h3>
     <p class="sub">传上去不等于跑起来，所以最后一步必须验活。</p>
+    <div class="funcs" style="margin:8px 0 14px"><span class="lbl">Agent 知识点</span><span class="chip">验活</span><span class="chip">版本可追溯</span><span class="chip">回滚</span><span class="chip">幂等发布</span></div>
     <div class="chain">
       <div class="n"><span class="i">1</span><div><b>本地改动</b><small>先把工作区提交，保证线上版本能对应到一个提交号</small></div></div>
       <div class="a"></div>
@@ -464,9 +474,306 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   </div>
 </section>
 
+<!-- ===== 视图：04 Agent 开发知识点 ===== -->
+<section class="ch" id="chagent" data-ch="4">
+  <div class="ch-head"><span class="num">04</span><h2>Agent 开发知识点对照</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章回答一个具体问题：<b>上面那些功能，到底用到了 Agent 开发的哪些知识点</b>。39 条，每条都能指回一个文件和一次真实踩坑。</p>
+
+  <div class="note"><b>怎么背这 39 条：</b>不要按字母顺序背，按一条请求的生命周期背——<b>进来（理解）→ 决定（编排）→ 动手（工具）→ 找资料（检索）→ 说出去（生成约束）→ 事后（评测与稳定性）</b>。六段，每段 5–8 条，比死记强。</div>
+
+  <table class="tb">
+    <thead><tr><th style="width:132px">知识点</th><th style="width:26%">我用它做了什么</th><th>具体做法（可被追问的细节）</th><th style="width:150px">面试会追问</th></tr></thead>
+    <tbody>
+      <tr><td colspan="4" style="background:#f7f3ea;font-size:12px;letter-spacing:1px;color:#8a6410">一 · 模型层（怎么让它说人话、说真话）</td></tr>
+      <tr><td>角色与提示词</td><td>观点生成的 system prompt</td><td>角色固定为投研分析师；输出前先声明"只基于给定事实"，不给外部知识留口子</td><td>你怎么防止它自由发挥</td></tr>
+      <tr><td>结构化输出</td><td>观点四要素入库</td><td>方向三档枚举、把握三档；解析层还专门放宽格式，因为模型会写成"方向看多，置信度高"</td><td>模型不按格式输出怎么办</td></tr>
+      <tr><td>枚举约束</td><td>禁止拿"震荡"当逃兵</td><td>加 <code>AGENT_STANCE=commit</code> + 钉死模板，逼它在看多/看空里选</td><td>为什么不用自然语言评分</td></tr>
+      <tr><td>低温度与可复现</td><td>同一标的同一天结果稳定</td><td>低温度调用，避免同一输入两次给出相反方向</td><td>怎么保证结果可复现</td></tr>
+      <tr><td>上下文裁剪</td><td>报告生成不塞全文</td><td>只给最近 N 天行情摘要 + 检索到的资讯片段，长文交给 RAG</td><td>上下文太长会怎样</td></tr>
+      <tr><td>多模型分工</td><td>单份成本压到 ¥0.01</td><td>小模型做抽取与分类，大模型只写结论段落</td><td>成本怎么算出来的</td></tr>
+      <tr><td>幻觉抑制</td><td>报告里的数字不许编</td><td>所有数字来自事实层；写完后用 <code>verify_numbers()</code> 回查文中数字是否在证据里</td><td>你怎么知道它没编数</td></tr>
+
+      <tr><td colspan="4" style="background:#f7f3ea;font-size:12px;letter-spacing:1px;color:#8a6410">二 · 编排层（谁来决定下一步）</td></tr>
+      <tr><td>状态图编排</td><td>invest-agent 主流程</td><td>4 个节点：取数 → 取资讯 → 分析 → 写报告；用 LangGraph StateGraph 编译</td><td>为什么不用串行脚本</td></tr>
+      <tr><td>共享状态</td><td>节点间传数据</td><td>一个 AgentState 装 market / news / analysis / error，节点只读自己需要的字段</td><td>状态里放什么、不放什么</td></tr>
+      <tr><td>条件边</td><td>出错就结束</td><td><code>route_after_fetch</code>、<code>route_after_analyze</code>：state 里有 error 就跳 END，不写半成品</td><td>失败怎么处理</td></tr>
+      <tr><td>Checkpoint 思想</td><td>断点可续</td><td>图结构支持中途存档；当前版本靠"查重 + 幂等"达到同样效果</td><td>要不要做断点续跑</td></tr>
+      <tr><td>Plan-and-Solve</td><td>出报告的范式</td><td>步骤固定可见，不用模型临场规划，减少绕圈</td><td>和 ReAct 差在哪</td></tr>
+      <tr><td>ReAct 循环</td><td>查数问答</td><td>想 → 调工具 → 看结果 → 再想，最多 N 步</td><td>怎么防无限循环</td></tr>
+      <tr><td>分层路由</td><td>hybrid 的协调层</td><td>先分类再分派；路由用规则或小模型，单独评测 20/20</td><td>为什么路由要单独测</td></tr>
+
+      <tr><td colspan="4" style="background:#f7f3ea;font-size:12px;letter-spacing:1px;color:#8a6410">三 · 工具层（怎么让它能动外部系统）</td></tr>
+      <tr><td>Function Calling</td><td>5 个行情工具</td><td>工具清单含名字、参数类型、必填项、示例；模型只负责选与填</td><td>工具多了会不会选错</td></tr>
+      <tr><td>工具描述工程</td><td>降低选错工具率</td><td>描述写成"什么时候该用我"而不是"我是什么"，并写清不该用的场景</td><td>怎么提高调用准确率</td></tr>
+      <tr><td>参数校验与纠错</td><td>代码格式统一</td><td>入口把 <code>sh600519</code> 转成 <code>600519</code>；参数非法时把错误原文回填给模型让它改</td><td>模型传错参数怎么办</td></tr>
+      <tr><td>超时控制</td><td>单只标的最长 180 秒</td><td>外层用 alarm 计时，超时按退出码 142 单独计数，不拖垮整批</td><td>一个卡住会怎样</td></tr>
+      <tr><td>最大步数</td><td>防循环</td><td>超过上限强制收口，返回已有信息而不是继续调</td><td>怎么判断该停</td></tr>
+      <tr><td>结果回填</td><td>多步问答</td><td>工具返回压成精简结构再回填，避免上下文被原始 JSON 撑爆</td><td>返回值要不要截断</td></tr>
+      <tr><td>MCP 协议</td><td>对外 3 个工具</td><td>Server 自报能力清单，客户端自动登记；只做 tools，不做 resources</td><td>和 REST 的区别</td></tr>
+      <tr><td>只读最小权限</td><td>对外接口安全</td><td>MCP 与网页核对全走只读桥：不写库、不提交表单、不下单</td><td>为什么不给写权限</td></tr>
+
+      <tr><td colspan="4" style="background:#f7f3ea;font-size:12px;letter-spacing:1px;color:#8a6410">四 · 检索层（怎么让它有据可依）</td></tr>
+      <tr><td>切块与重叠</td><td>研报切片</td><td>按段落与标题边界切，相邻块留重叠，保证单块独立成义</td><td>块多大合适</td></tr>
+      <tr><td>Embedding 检索</td><td>语义召回</td><td>向量相似度取 20 条，跨过研报里的同义改写</td><td>为什么不用关键词</td></tr>
+      <tr><td>Rerank</td><td>精度与成本折中</td><td>20 条粗召回 → 精排取 5 条进主模型</td><td>为什么不直接取前 5</td></tr>
+      <tr><td>引用与出处</td><td>答案可核对</td><td>每条结论指回原文位置，用户能自己点开看</td><td>怎么防编造引用</td></tr>
+      <tr><td>拒答护栏</td><td>资料里没有就说没有</td><td>检索不到依据时明确拒答，并给出相邻可查内容</td><td>拒答率高了怎么办</td></tr>
+      <tr><td>FAQ 直答</td><td>高频问题不花钱</td><td>8 条 FAQ 全命中，约 0.1 秒；完整链路 3.2–3.9 秒</td><td>怎么决定哪些进 FAQ</td></tr>
+
+      <tr><td colspan="4" style="background:#f7f3ea;font-size:12px;letter-spacing:1px;color:#8a6410">五 · 评测与观测（怎么证明它有用）</td></tr>
+      <tr><td>离线用例集</td><td>四个项目各有测试集</td><td>RAG 78 / 查数 35 / MCP 24 / 分层 28，全部通过率 83%–93%</td><td>用例怎么设计的</td></tr>
+      <tr><td>线上对账评测</td><td>T+5/10/20 判对错</td><td>相对沪深300 超额，方向一致算对；现存 6 条、0 条已对账</td><td>为什么不用人工打分</td></tr>
+      <tr><td>统计门槛</td><td>样本不足不下结论</td><td>MIN_SAMPLE=20；中性带 2%；Wilson 区间给误差带</td><td>多大样本才够</td></tr>
+      <tr><td>成本核算</td><td>单份 ¥0.01 / 摩擦 6.77%</td><td>按 token 与换手频率分别建模，先扣成本再评估</td><td>成本怎么降到这个数</td></tr>
+      <tr><td>可观测</td><td>run log 与失败分类</td><td>每只标的记耗时与退出码；生成/跳过/失败分别计数，失败不阻断整批</td><td>线上出了问题怎么查</td></tr>
+      <tr><td>版本对比</td><td>样本外对比</td><td>54 组参数样本内外对照，识别过拟合</td><td>怎么知道改版变好了</td></tr>
+
+      <tr><td colspan="4" style="background:#f7f3ea;font-size:12px;letter-spacing:1px;color:#8a6410">六 · 工程稳定性与安全（怎么让它每天都能跑）</td></tr>
+      <tr><td>幂等写入</td><td>台账不重复</td><td>两条闸：跑前查同日是否已有；写库 append-only，重复只保留首次</td><td>重跑会不会多一条</td></tr>
+      <tr><td>定时调度</td><td>每天 19:30 自动跑</td><td>launchd 三个任务：18:30 刷数、19:30 闭环、5 分钟自动提交</td><td>失败会重试吗</td></tr>
+      <tr><td>降级兜底</td><td>取不到数也不崩</td><td>行情刷新失败就用现有缓存继续；取不到行情日按今天处理但打警告</td><td>依赖挂了怎么办</td></tr>
+      <tr><td>配置外置</td><td>加标的不改代码</td><td>标的清单是 csv，行为开关走环境变量（如 FORCE、STANCE）</td><td>怎么扩到 100 只</td></tr>
+      <tr><td>不可信内容处理</td><td>网页核对</td><td>抓回来的页面内容一律按不可信数据对待，只抽事实、不与指令混用</td><td>prompt 注入怎么防</td></tr>
+      <tr><td>密钥管理</td><td>部署与推送</td><td>SSH 私钥与远端凭证放钥匙串/环境变量，不进仓库、不打日志</td><td>密钥怎么管</td></tr>
+      <tr><td>发布可追溯</td><td>一条命令上线</td><td>写 DEPLOYED_COMMIT、验活 /api/health、失败回滚</td><td>线上版本怎么确认</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:16px"><b>我明确还没用到的（被问就说没有，别硬编）：</b>多智能体协作（多个 Agent 互相委派）、长期记忆与用户画像、图结构 RAG（GraphRAG）、Agentic RAG 的自主检索决策、真正的 prompt 注入红队测试、A/B 分流实验。这些在行业里都是独立课题，不是这个项目的短板，是边界。</div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="qa-1">
+      <p class="qt"><em>A1</em>被问"你的 Agent 用到哪些知识点"，最好的答法是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>按字母顺序罗列框架名</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>按一条请求的生命周期讲：理解 → 编排 → 工具 → 检索 → 生成约束 → 评测与稳定性</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>只说 LangGraph 和 RAG</button>
+      </div>
+      <p class="explain">按生命周期讲，面试官能顺着你的思路追问，你也永远不会卡在"还有吗"。</p>
+    </div>
+    <div class="q" data-qid="qa-2">
+      <p class="qt"><em>A2</em>「幂等写入」在这个项目里具体防的是什么？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>定时任务重跑或补跑时，同一天同一标的不产生第二条观点</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>防止数据库被删除</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>防止模型超时</button>
+      </div>
+      <p class="explain">没有幂等，跑两遍就多两条，胜率统计从此全是脏数据。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：05 技术栈明细 ===== -->
+<section class="ch" id="chstack" data-ch="5">
+  <div class="ch-head"><span class="num">05</span><h2>技术栈明细（每个功能用什么做的）</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章只回答一个问题：<b>这个功能，是用什么语言、什么框架、什么库、什么版本做的</b>。全部按仓库里真实依赖写的，不是"常见组合"。</p>
+
+  <div class="note"><b>先记三个反常识的点（面试很爱问）：</b>① 主服务<strong>没有用 FastAPI</strong>，是 Python 标准库的 <code>http.server</code>；② 前端<strong>没有路由库、没有 Pinia/Vuex、没有 TypeScript</strong>；③ MCP Server <strong>零第三方依赖</strong>，JSON-RPC 是手写的。</div>
+
+  <h3 style="font-size:15.6px;margin:6px 0 10px">0 · 全局栈（一次记清版本）</h3>
+  <table class="tb">
+    <thead><tr><th style="width:110px">层</th><th style="width:250px">技术 / 版本</th><th>用在哪</th></tr></thead>
+    <tbody>
+      <tr><td>语言</td><td>Python 3.11.16（qframe 本地）· 3.12.5（五个练习项目）· 3.11.6（服务器）</td><td>全部后端与脚本；三个环境版本不完全一致，所以依赖要求写 <code>&gt;=3.11</code></td></tr>
+      <tr><td>包管理</td><td>uv + hatchling（qframe）/ setuptools（五个练习项目）；PyPI 走清华镜像</td><td>每个项目独立 <code>.venv</code>，互不污染</td></tr>
+      <tr><td>数据计算</td><td>pandas 2.x · numpy 1.26+ · akshare 1.18.84+ · plotly 6.9 · matplotlib 3.8 · tabulate 0.9</td><td>行情清洗、因子、回测、报告图表</td></tr>
+      <tr><td>Web 后端</td><td>Python 标准库 <code>http.server</code>（ThreadingHTTPServer）+ 手写路由，<strong>无框架</strong></td><td>主工作台 82 个路由；单进程，单机自用</td></tr>
+      <tr><td>前端</td><td>Vue 3.4.38 · Vite 4.5.3 · @vitejs/plugin-vue 4.6.2 · ECharts 6.1.0</td><td>26 个视图；无 vue-router、无 Pinia/Vuex、无 TS</td></tr>
+      <tr><td>Agent 编排</td><td>LangGraph（invest-agent）· OpenAI Python SDK ≥1.40（兼容中转端点）</td><td>观点生成的状态图；其余项目用原生 SDK 或纯 Python 编排</td></tr>
+      <tr><td>RAG 服务</td><td>FastAPI ≥0.115 + uvicorn ≥0.30 + numpy · 自研 BM25 · pypdf（可选）</td><td>rag-agent 常驻在 8770 端口</td></tr>
+      <tr><td>MCP</td><td>手写 JSON-RPC 2.0 over stdio，零第三方依赖</td><td>initialize / tools/list / tools/call 三个方法</td></tr>
+      <tr><td>存储</td><td>SQLite（qframe.db / paper.db）· CSV · JSON / JSON.gz · Markdown</td><td>行情缓存、台账、模拟盘、报告、记分卡</td></tr>
+      <tr><td>调度</td><td>macOS launchd（本地）· systemd（服务器）</td><td>18:30 刷数 / 19:30 闭环 / 5 分钟自动提交</td></tr>
+      <tr><td>网关与域名</td><td>nginx（OpenCloudOS 9.4）+ DuckDNS 动态域名 + HTTPS 8443</td><td>对外只有一个入口，后端只监听本机端口</td></tr>
+      <tr><td>版本管理</td><td>Git + Gitee 私有仓 9 个 · SSH 部署密钥</td><td>一条命令推九个仓；部署走同一把密钥</td></tr>
+      <tr><td>观测</td><td>可选 LangSmith（不配 key 就零依赖零网络）· 自建 run log · /api/health</td><td>调用链排错与发布验活</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fx" style="margin-top:18px">
+    <h3>A · 工作台前端（26 个页面）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">框架</td><td>Vue 3.4.38，单文件组件（SFC），<code>&lt;script setup&gt;</code> 风格</td></tr>
+        <tr><td>构建</td><td>Vite 4.5.3 + @vitejs/plugin-vue 4.6.2；<code>base:'./'</code>，产物输出到 <code>../web_dist</code></td></tr>
+        <tr><td>图表</td><td>ECharts 6.1.0，按需引入折线、柱状、K 线</td></tr>
+        <tr><td>路由</td><td><strong>没有路由库</strong>：<code>App.vue</code> 里一个裸 <code>tab</code> 变量切页，所以目前无法分享单页链接</td></tr>
+        <tr><td>状态</td><td><strong>没有 Pinia/Vuex</strong>：组件内 <code>ref</code> + 一个 <code>api.js</code> 封装 fetch（76 个调用）</td></tr>
+        <tr><td>语言</td><td>纯 JavaScript，<strong>没有 TypeScript</strong>，没有 ESLint/Prettier 流水线</td></tr>
+        <tr><td>样式</td><td>原生 CSS（<code>style.css</code>）+ 少量主题变量，无 UI 组件库</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>B · 主服务（82 个路由）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">HTTP 层</td><td>标准库 <code>BaseHTTPRequestHandler</code> + <code>ThreadingHTTPServer</code>，手写 <code>do_GET</code>/<code>do_POST</code> 分支</td></tr>
+        <tr><td>规模</td><td>单文件 <code>scripts/serve_app.py</code>，1,834 行 / 82 个路由分支</td></tr>
+        <tr><td>会话</td><td>Cookie 会话（<code>current_uid()</code> + <code>cookie_attrs()</code>），不引 JWT 库</td></tr>
+        <tr><td>数据访问</td><td>直接连 SQLite + 读 CSV 缓存；行情只在快照后读本地，不现场请求</td></tr>
+        <tr><td>静态资源</td><td>直接托管 <code>web_dist</code> 目录，HTML + hashed JS/CSS</td></tr>
+        <tr><td>健康检查</td><td><code>/api/health</code> 返回 <code>{"ok": true}</code>，供部署脚本验活</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>C · 数据层与行情快照</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">取数</td><td>akshare（东财/新浪源），按标的清单 CSV 批量拉取</td></tr>
+        <tr><td>处理</td><td>pandas 清洗、统一复权口径、对齐交易日；停牌不顺延</td></tr>
+        <tr><td>存储</td><td>SQLite <code>data/qframe.db</code>；原始缓存另有 CSV / pickle 层</td></tr>
+        <tr><td>调度</td><td>launchd 18:30 执行 <code>daily_snapshot.py --task fetch</code></td></tr>
+        <tr><td>读取</td><td><code>qframe.data.market_cache.load_frame()</code>，页面毫秒级读本地</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>D · 回测、因子与报告</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">回测</td><td>纯 pandas/numpy 实现，自建撮合与成本模型（不引 backtrader/vectorbt）</td></tr>
+        <tr><td>统计</td><td>自写 p 值、网格搜索、PF、IC 计算；无 scipy/statsmodels 依赖</td></tr>
+        <tr><td>报告</td><td>Markdown 生成 + plotly/matplotlib 出图；python-docx 用于导出文档</td></tr>
+        <tr><td>输出</td><td><code>reports/</code> 下的 md 与图片，页面直接读</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>E · 观点闭环（invest-agent + agent_loop.sh）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">编排</td><td>LangGraph（StateGraph + add_conditional_edges）4 节点 2 条件边</td></tr>
+        <tr><td>模型调用</td><td>OpenAI Python SDK，走兼容端点；JSON 结构化输出靠提示词 + 解析层兜</td></tr>
+        <tr><td>数据</td><td>akshare 取行情资讯；与 qframe 共用同一份缓存，避免两个收盘价</td></tr>
+        <tr><td>脚本层</td><td>Bash 闭环脚本：刷数 → 生成 → 对账 → 记分卡；超时用 <code>perl alarm</code></td></tr>
+        <tr><td>配置</td><td>python-dotenv 读 <code>.env</code>；行为开关用环境变量（<code>AGENT_STANCE</code>、<code>AGENT_LOOP_FORCE</code>）</td></tr>
+        <tr><td>落库</td><td>SQLite append-only 写入 <code>agent_view</code>，重复只保留首次</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>F · 研报问答（rag-agent）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">服务</td><td>FastAPI ≥0.115 + uvicorn ≥0.30，常驻 127.0.0.1:8770</td></tr>
+        <tr><td>检索</td><td>双路：自研 BM25（<code>bm25.py</code>）+ 向量余弦（numpy float32 紧凑缓存）</td></tr>
+        <tr><td>重排</td><td>自研 rerank 模块，粗召回 20 → 精排取 5</td></tr>
+        <tr><td>切块</td><td>自研 splitter，按段落/标题边界 + 重叠窗口</td></tr>
+        <tr><td>图谱</td><td>确定性知识图谱 sidecar（<code>graph.json.gz</code>），只做实体解析与查询扩展，不做 LLM 抽取</td></tr>
+        <tr><td>校验</td><td><code>verifier.py</code> 检查答案与引用是否一致；<code>mapreduce.py</code> 处理长文档汇总</td></tr>
+        <tr><td>文档解析</td><td>pypdf ≥5.0（可选依赖）</td></tr>
+        <tr><td>观测</td><td>可选 LangSmith；不配 key 时零网络</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>G · 查数助手（fc-data-assistant）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">模型接入</td><td>OpenAI Python SDK ≥1.40，tools 参数传 JSON Schema</td></tr>
+        <tr><td>工具实现</td><td>pandas 读本地行情缓存，5 个工具覆盖 728 只标的</td></tr>
+        <tr><td>循环</td><td>原生 SDK 的 tool_calls 循环，自设最大步数</td></tr>
+        <tr><td>配置</td><td>python-dotenv</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>H · MCP Server（invest-mcp）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">协议</td><td>手写 JSON-RPC 2.0 over stdio；实现 initialize / tools/list / tools/call</td></tr>
+        <tr><td>依赖</td><td><strong>零第三方依赖</strong>（pyproject 的 dependencies 为空），只靠标准库</td></tr>
+        <tr><td>工具</td><td>3 个工具，内部通过子进程/HTTP 读 qframe 的只读接口</td></tr>
+        <tr><td>自检</td><td><code>python -m invest_mcp --selftest</code> 跑三个方法的协议校验</td></tr>
+        <tr><td>客户端</td><td>Cursor / Cherry Studio 用一行命令配置接入</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>I · 分层路由（hybrid-advisor）</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">实现</td><td><strong>纯 Python 编排</strong>，零第三方依赖（不引 LangGraph）</td></tr>
+        <tr><td>结构</td><td>协调层分类 → 反应式层（单次工具调用）/ 深思熟虑层（多步）</td></tr>
+        <tr><td>路由判据</td><td>规则 + 关键词分类，可单测；20 题判定全对</td></tr>
+        <tr><td>下游</td><td>复用 fc-data-assistant 的工具与 invest-agent 的报告能力</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>J · 评测与记分卡</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">离线测试</td><td>pytest ≥8.0（+ pytest-cov 5.0）四个项目共 165 个用例</td></tr>
+        <tr><td>线上评测</td><td>纯 Python 对账：SQLite 读台账 → 取行情 → 算超额 → 出 Markdown</td></tr>
+        <tr><td>统计</td><td>自写中性带、最小样本、Wilson 区间，无 scipy</td></tr>
+        <tr><td>LLM 评测替身</td><td><code>tests/stub_llm.py</code> 本地桩，测试不花钱、不联网</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>K · 网页核对与会员权限</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">网页读取</td><td>独立浏览器会话抓取公开页面（<code>browser_bridge.py</code>），内容按不可信数据处理，只抽字段</td></tr>
+        <tr><td>权限</td><td>四档 free/trial/pro/max，服务端校验额度（<code>auth/service.py</code>），前端只展示</td></tr>
+        <tr><td>存储</td><td>同一 SQLite，用户、额度、台账共用一套连接</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fx">
+    <h3>L · 部署与运维</h3>
+    <table class="tb">
+      <tbody>
+        <tr><td style="width:96px">服务器</td><td>OpenCloudOS 9.4 · systemd 服务 <code>qframe</code> · 目录 <code>/opt/qframe</code> · Python 3.11.6</td></tr>
+        <tr><td>网关</td><td>nginx 反向代理 + DuckDNS 动态域名 + HTTPS（8443）</td></tr>
+        <tr><td>发布</td><td>Bash 脚本：提交 → 构建 → 打包（排除 data/）→ scp → 重启 → 验活 → 核对 <code>DEPLOYED_COMMIT</code></td></tr>
+        <tr><td>本地自动化</td><td>launchd 三个 plist：刷新 18:30 / 闭环 19:30 / 自动提交每 5 分钟</td></tr>
+        <tr><td>版本管理</td><td>Git + Gitee 私有仓 9 个；SSH 密钥认证，凭证不进仓库</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="qs-1">
+      <p class="qt"><em>S1</em>主工作台的后端为什么没上 FastAPI？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>单机自用、日请求千级，标准库零依赖就够，部署成本最低</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>因为不会用 FastAPI</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>因为标准库性能更高</button>
+      </div>
+      <p class="explain">标准库并发能力弱于 ASGI。这是取舍，不是优势，被问就说清边界。</p>
+    </div>
+    <div class="q" data-qid="qs-2">
+      <p class="qt"><em>S2</em>MCP Server 为什么能做到零第三方依赖？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>协议就是 JSON-RPC over stdio，用标准库手写三个方法即可</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>因为它不真的实现 MCP</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>因为依赖被内联进仓库了</button>
+      </div>
+      <p class="explain">能零依赖，是因为协议本身足够简单，且只做了 tools 一类能力。</p>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 视图：03 金融常识 ===== -->
 <section class="ch" id="ch3" data-ch="3">
-  <div class="ch-head"><span class="num">04</span><h2>金融常识 → 对账与风控</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">06</span><h2>金融常识 → 对账与风控</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章的知识全部服务于一个功能：<b>判断一条观点到期算不算对</b>，以及怎么不被自己骗。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点对账</span><span class="chip">收益拆成三块</span><span class="chip">风险开关</span><span class="chip">观察榜剔除</span></div>
 
@@ -578,7 +885,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：04 数据工程 ===== -->
 <section class="ch" id="ch4" data-ch="4">
-  <div class="ch-head"><span class="num">05</span><h2>数据工程 → 快照与新鲜度</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">07</span><h2>数据工程 → 快照与新鲜度</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章解决一个功能：<b>让页面上的每个数字都能被追问到源头</b>。做不到，就不该显示它。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">每日行情快照</span><span class="chip">数据新鲜度徽章</span><span class="chip">财务面板</span><span class="chip">数据字典</span></div>
 
@@ -661,7 +968,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：05 统计验证 ===== -->
 <section class="ch" id="ch5" data-ch="5">
-  <div class="ch-head"><span class="num">06</span><h2>统计验证 → 回测与剔除</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">08</span><h2>统计验证 → 回测与剔除</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章的知识用来干一件很反直觉的事：<b>证明自己的策略不行，并且把这个结论写进产品</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">回测报告</span><span class="chip">参数网格检验</span><span class="chip">观察榜剔除</span><span class="chip">记分卡门槛</span></div>
 
@@ -763,7 +1070,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：06 Agent ===== -->
 <section class="ch" id="ch6" data-ch="6">
-  <div class="ch-head"><span class="num">07</span><h2>Agent 基础 → 观点生成</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">09</span><h2>Agent 基础 → 观点生成</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章的知识用来做出<b>每天六条、结构固定、能入库对账的观点</b>。核心不是让模型聪明，是让它受约束。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点生成</span><span class="chip">结构化输出</span><span class="chip">每日闭环脚本</span><span class="chip">研究助手</span></div>
 
@@ -865,7 +1172,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：07 RAG ===== -->
 <section class="ch" id="ch7" data-ch="7">
-  <div class="ch-head"><span class="num">08</span><h2>RAG → 研报问答</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">10</span><h2>RAG → 研报问答</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是一个功能：<b>问一句话，能指到研报里那一段</b>，而不是给一段像模像样的废话。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">研报问答</span><span class="chip">FAQ 护栏</span><span class="chip">结论卡引用</span></div>
 
@@ -948,7 +1255,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：08 MCP ===== -->
 <section class="ch" id="ch8" data-ch="8">
-  <div class="ch-head"><span class="num">09</span><h2>MCP → 对外给别人用</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">11</span><h2>MCP → 对外给别人用</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是一个功能：<b>让别人在 Cursor 之类的客户端里，直接调用我的投研能力</b>，而不用我给他们写对接代码。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">MCP Server</span><span class="chip">只读工具桥</span></div>
 
@@ -1011,7 +1318,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：09 多层 ===== -->
 <section class="ch" id="ch9" data-ch="9">
-  <div class="ch-head"><span class="num">10</span><h2>多层编排 → 快答与深研</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">12</span><h2>多层编排 → 快答与深研</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是取舍：<b>什么问题值得花 30 秒，什么问题必须 1 秒内回</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">难度路由</span><span class="chip">反应式快答</span><span class="chip">深思熟虑报告</span></div>
 
@@ -1074,7 +1381,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：10 评测 ===== -->
 <section class="ch" id="ch10" data-ch="10">
-  <div class="ch-head"><span class="num">11</span><h2>评测 → 台账与记分卡</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">13</span><h2>评测 → 台账与记分卡</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章是整套系统的灵魂：<b>我怎么知道自己错了</b>。面试里最能拉开差距的就是这一块。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点台账</span><span class="chip">到期对账</span><span class="chip">记分卡</span><span class="chip">最小样本门槛</span></div>
 
@@ -1176,7 +1483,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：11 产品 ===== -->
 <section class="ch" id="ch11" data-ch="11">
-  <div class="ch-head"><span class="num">12</span><h2>产品思维 → 分层与边界</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">14</span><h2>产品思维 → 分层与边界</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是功能之外的判断：<b>哪些话能说、哪些钱能收、哪些东西不能给</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">会员四档</span><span class="chip">额度显示</span><span class="chip">说明页</span><span class="chip">单标的页（缺口）</span></div>
 
@@ -1249,7 +1556,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：12 工程 ===== -->
 <section class="ch" id="ch12" data-ch="12">
-  <div class="ch-head"><span class="num">13</span><h2>工程交付 → 页面与上线</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">15</span><h2>工程交付 → 页面与上线</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是最后一公里：<b>让这套东西能被别人打开、每天自动更新、出问题能退回去</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">26 个页面</span><span class="chip">82 个接口</span><span class="chip">一条命令上线</span><span class="chip">三个定时任务</span></div>
 
@@ -1332,7 +1639,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：13 术语 ===== -->
 <section class="ch" id="ch13" data-ch="13">
-  <div class="ch-head"><span class="num">14</span><h2>术语总表（带用途）</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">16</span><h2>术语总表（带用途）</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">每个词都标了"我用它做了什么"，比单纯背定义有用得多。顶部搜索框可直接筛这张表。</p>
 
   <table class="tb terms">
@@ -1392,7 +1699,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：14 面试 ===== -->
 <section class="ch" id="ch14" data-ch="14">
-  <div class="ch-head"><span class="num">15</span><h2>面试八问</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">17</span><h2>面试八问</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">每张卡正面是问题，反面是"知识点 → 我做的功能 → 数字"的三段式答法。</p>
 
   <div class="cards">
@@ -1471,7 +1778,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   </div>
 
   <footer>
-    共 15 章 · 70 张知识卡 · 17 道自测 · 48 条术语 · 8 张流程图。进度存在本机浏览器，点「重置」会清零。<br>
+    共 17 章 · 70 张知识卡 · 21 道自测 · 48 条术语 · 8 张流程图 · 39 条 Agent 知识点 · 13 张技术栈表。进度存在本机浏览器，点「重置」会清零。<br>
     所有数字与结论均来自这套系统的实测记录，可在项目文档中逐条追溯。
   </footer>
 </section>
