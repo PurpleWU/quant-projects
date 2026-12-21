@@ -1,39 +1,29 @@
 # 零依赖实现 MCP Server：用 450 行标准库跑通 tools/call
 
 > 发布平台：掘金｜栏目：建站日志｜标签：`MCP` `Python` `JSON-RPC` `AI Agent`
-> 建议发布：周二或周三 09:30
-> 一句话：`dependencies = []`，没引任何 SDK，30 个测试用例覆盖协议三件套。
+> 改写说明：v2。去掉"本文重点""要诚实说边界"这类自我提示，三个坑改成不等长，结尾不升华。
 
 ---
 
-## 一、要解决什么
+我想在 Cursor 里打一句话："518880 最近 20 天涨了多少"，然后让它自己去我本地那四个项目里取数。
 
-我本地有四个独立项目：
+MCP 就是干这个的。官方 Python SDK 我装了，也翻了两天源码，最后决定自己写。
 
-- `rag-agent`：研报问答，FastAPI 常驻 8770
-- `fc-data-assistant`：Function Calling 查行情
-- `invest-agent`：LangGraph 生成投研简报
-- `quant-framework`：主工作台，行情与判定的唯一事实源
+现在这个包 `dependencies = []`，450 行，30 个测试。
 
-我想在 Cursor / Cherry Studio 里直接问"茅台最近 20 天涨了多少"，让模型自己去调这四个项目。
+## 我为什么不用官方 SDK
 
-MCP（Model Context Protocol）就是干这个的：把本地能力暴露成工具，客户端负责让模型调用。
+主要是这套东西的体量不值得引一个 SDK。
 
-## 二、为什么不引官方 SDK
+协议核心就三个方法，我全部代码里，协议分发部分不到 40 行。为了这点东西引一堆依赖，还要绑一个异步运行时——我的工具全是"拉子进程、读 stdout"，本来就是同步的，硬套 async 只会让出错时的排查变难。
 
-三个理由：
+第三个原因是分发。客户机器上 `pip install` 不用等任何东西，装上就能跑。
 
-1. **这点东西不值得引一套 SDK。** 协议核心就三个方法，我全部代码 450 行，其中协议分发不到 40 行。
-2. **SDK 会绑一个异步运行时。** 我的工具全是"拉子进程、拿 stdout"，本来就是同步的，硬套 async 只会让排查变难。
-3. **依赖为零，分发成本为零。** `dependencies = []`，客户机器上 `pip install` 不用等任何东西。
+但这条不适用于所有人。如果你要做 `resources`、`prompts`、`sampling`、流式进度，去用 SDK，别自己造。我只做了 `tools`。
 
-但要诚实说边界：如果你要做 `resources`、`prompts`、`sampling`、流式进度，还是用 SDK。我只做了 `tools`。
+## 协议只有三个方法
 
-## 三、协议只有三个方法
-
-MCP 的 stdio 传输是 **NDJSON**：每行一个 JSON-RPC 2.0 消息，不是 JSON 数组。
-
-握手顺序：
+stdio 传输是 NDJSON：每行一个 JSON-RPC 2.0 消息，不是 JSON 数组。
 
 ```
 客户端 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{...}}
@@ -49,7 +39,7 @@ MCP 的 stdio 传输是 **NDJSON**：每行一个 JSON-RPC 2.0 消息，不是 J
           "isError":false}}
 ```
 
-核心分发就这么多：
+分发就这么多：
 
 ```python
 PROTOCOL_VERSION = "2024-11-05"
@@ -77,7 +67,7 @@ def handle(self, request: dict) -> dict | None:
     return _err(rid, METHOD_NOT_FOUND, f"Method not found: {method}")
 ```
 
-主循环：
+主循环比上面还短：
 
 ```python
 def serve(self, stdin=None, stdout=None) -> int:
@@ -91,11 +81,11 @@ def serve(self, stdin=None, stdout=None) -> int:
     return 0
 ```
 
-注意两个细节：**每行一次 `flush`**，以及 **`ensure_ascii=False`**（中文工具描述不要变成 `\uXXXX`）。
+两个地方我当时调了一会儿：`flush()` 不写的话客户端会挂在那里等，症状是"连上了但没反应"；`ensure_ascii=False` 不写的话，中文工具描述会变成一堆 `\uXXXX`。
 
-## 四、工具声明和执行要分开
+## 工具声明和执行要分开
 
-工具表里既有"给模型看的"，也有"给你自己用的"：
+工具表里同时放了给模型看的东西和给自己用的东西：
 
 ```python
 TOOLS = [{
@@ -121,26 +111,26 @@ def tool_schemas():
              "inputSchema": t["inputSchema"]} for t in TOOLS]
 ```
 
-`project` 和 `cmd` 是本服务的实现细节，客户端不需要知道。**少发字段，模型少犯错。**
+`project` 和 `cmd` 是内部实现细节，客户端不需要知道。少发字段，模型少犯错——这一点在工具描述上更明显，描述写得太长，模型反而容易漏参数。
 
-## 五、三个坑（这才是本文重点）
+## 三个坑
 
-### 坑 1：可选参数会留下悬空的 `--flag`
+### 可选参数会留下一个没有值的 `--flag`
 
-`cmd` 模板里，`--start {start}` 是可选参数。调用方没传 `start` 时，如果你只是跳过占位符：
+`cmd` 模板里 `--start {start}` 是可选参数。调用方没传 `start` 的时候，最直接的写法是跳过这个占位符：
 
 ```python
 # 错误写法
 out.append(part.format(**args))   # KeyError，跳过
 ```
 
-结果是子进程收到 `["--symbol", "518880", "--start"]`——**`--start` 后面没值**，argparse 直接报错：
+结果是子进程收到 `["--symbol", "518880", "--start"]`——`--start` 后面没值，argparse 直接报错：
 
 ```
 error: argument --start: expected one argument
 ```
 
-正确做法是**连开关一起丢掉**：
+要连开关一起丢掉：
 
 ```python
 def format_args(tool: dict, args: dict) -> list[str]:
@@ -156,15 +146,15 @@ def format_args(tool: dict, args: dict) -> list[str]:
     return out
 ```
 
-这个 bug 只在"调用方省略可选参数"时出现，测试时如果总是把参数填满，永远发现不了。
+这个 bug 只在"调用方省略可选参数"时出现。我最初的测试每次都把参数填满，跑了很久才发现。
 
-### 坑 2：你以为的 `python`，不是目标项目那个 `python`
+### 你以为的 `python`，不是目标项目那个 `python`
 
-工具是用 `python -m xxx` 拉起子进程的。但这台机器上 `PATH` 里的 `python` 可能是 Anaconda 3.7 或者系统 Python——**它压根没装目标项目的包**。
+工具是用 `python -m xxx` 拉子进程的。但这台机器上 `PATH` 里的 `python` 可能是 Anaconda 的 3.7，或者系统自带那个——它压根没装目标项目的包。
 
-表现是：`ModuleNotFoundError: No module named 'qframe'`，但你在终端里手动跑是好的（因为你在那个项目的 venv 里）。
+表现是 `ModuleNotFoundError: No module named 'qframe'`，但你在终端里手动跑是好的，因为你在那个项目的 venv 里。
 
-解决：按 `-m <pkg>` 反查项目根，强制用那个项目的 venv：
+解决是按 `-m <pkg>` 反查项目根，强制用那个项目的 venv：
 
 ```python
 def _run_tool_subprocess(cmd, args, timeout=120.0):
@@ -179,11 +169,11 @@ def _run_tool_subprocess(cmd, args, timeout=120.0):
     ...
 ```
 
-### 坑 3：`-m qframe.mcp_bridge` 的包名不是 `qframe.mcp_bridge`
+### `-m qframe.mcp_bridge` 的包名不是 `qframe.mcp_bridge`
 
-反查项目根时，如果你拿整个 `qframe.mcp_bridge` 去匹配，永远匹配不到——目录名是 `qframe`。
+反查项目根的时候，如果你拿整个 `qframe.mcp_bridge` 去匹配，永远匹配不到——目录名是 `qframe`。
 
-要取**顶层包名**：
+取顶层包名：
 
 ```python
 def _project_root(args):
@@ -198,13 +188,11 @@ def _project_root(args):
     return root if root and root.exists() else None
 ```
 
-### 附带一条：异常必须收敛成 `isError`
+### 顺带一个：异常不能往外抛
 
-工具执行失败时，**不要让 server 崩掉**。
+工具执行失败时如果抛出去，客户端看到的是"连接断开"。用户只会觉得这个 MCP 坏了，看不出是哪个工具、为什么失败。
 
-如果抛异常，客户端看到的是"连接断开"，用户只会觉得"这个 MCP 服务坏了"，看不出是哪个工具、为什么失败。
-
-正确做法是把异常转成 MCP 规范里的错误结果：
+转成规范里的错误结果：
 
 ```python
 try:
@@ -214,9 +202,9 @@ except Exception as e:
             "isError": True}
 ```
 
-**`isError: true` 让客户端能显示"工具失败"，而不是"服务挂了"。**
+`isError: true` 能让客户端显示"工具失败"，而不是"服务挂了"。这中间的区别，调试的时候体会特别明显。
 
-## 六、怎么验证
+## 怎么验证
 
 不连客户端也能验：
 
@@ -224,18 +212,18 @@ except Exception as e:
 .venv/bin/python -m invest_mcp --selftest
 ```
 
-`--selftest` 会自己跑一遍 `initialize` → `tools/list` → `tools/call`，检查响应结构对不对。
+`--selftest` 会自己跑一遍 `initialize` → `tools/list` → `tools/call`，检查响应结构。
 
-测试分四层，30 个用例：
+测试分四层，30 个：
 
-| 文件 | 用例数 | 测什么 |
+| 文件 | 用例 | 测什么 |
 |---|---|---|
 | `test_protocol.py` | 14 | 三个方法、notification、错误码、非法 JSON |
 | `test_tools.py` | 9 | schema 生成、参数校验、`format_args` 的悬空 flag |
 | `test_serve.py` | 5 | stdio 主循环、flush、EOF 退出 |
 | `test_main.py` | 2 | 参数解析、selftest |
 
-关键设计：**runner 是注入的**。生产用子进程 runner，测试传一个假 runner，协议逻辑只有一份：
+runner 是注入的，生产用子进程，测试传一个假的。协议逻辑只有一份：
 
 ```python
 def __init__(self, runner: Callable | None = None):
@@ -244,9 +232,9 @@ def __init__(self, runner: Callable | None = None):
 
 这样协议层的测试不依赖任何项目、不联网、不花钱。
 
-## 七、接入客户端
+## 接进 Cursor
 
-Cursor 的 `mcp.json`：
+`mcp.json`：
 
 ```json
 {
@@ -259,20 +247,18 @@ Cursor 的 `mcp.json`：
 }
 ```
 
-路径要写**绝对路径**，因为 GUI 客户端的 `PATH` 和你的 shell 不一样（跟坑 2 是同一个原因）。
+路径写绝对路径。原因跟上面那个坑一样：GUI 客户端的 `PATH` 和你的 shell 不是一回事。
 
-## 八、局限
+## 它做不到什么
 
-诚实列清楚：
+- 只实现了 `tools`，没做 `resources`、`prompts`、`sampling`
+- 没有鉴权，本地 stdio，安全边界就是进程权限。要暴露到网络上必须先加一层认证
+- 串行处理，stdio 天然一行一答，长任务会堵住后面的请求
+- 超时写死 120 秒，复杂查询可能不够
 
-- **只实现 `tools`**：没做 `resources`、`prompts`、`sampling`
-- **没有鉴权**：本地 stdio，安全边界就是进程权限。要暴露到网络必须先加一层认证
-- **串行处理**：stdio 天然一行一答，长任务会阻塞后续请求
-- **超时写死 120s**：复杂查询可能不够
+要是你的场景落在这几条里，去用官方 SDK。
 
-如果你的场景需要其中任何一条，去用官方 SDK，别自己造。
-
-但如果你的需求就是"把本地几个 CLI 包成工具，让模型能调"，450 行、零依赖、30 个测试，够了。
+我这边的需求就一句话：本地几个 CLI，包成工具，让模型能调。这个需求下，450 行够了。
 
 ---
 
