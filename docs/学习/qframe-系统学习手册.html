@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投研 Agent 系统 · 知识脉络手册</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#141a1f; --ink-2:#3d4a54; --ink-3:#6c7a86; --line:#e2ddd3;
+  --paper:#fbf9f4; --panel:#ffffff; --accent:#a8442a; --accent-2:#1d4d43;
+  --gold:#c99a3f; --ok:#2f6b4f; --bad:#a8442a;
+  --shadow:0 1px 2px rgba(20,26,31,.05), 0 8px 24px -18px rgba(20,26,31,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;font-size:15.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC",Georgia,serif;line-height:1.35;margin:0}
+button{font-family:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:40;background:rgba(251,249,244,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font-family:"Noto Serif SC",serif;font-size:16px;letter-spacing:.5px}
+.brand span{font-size:11px;color:var(--ink-3);letter-spacing:1.6px;text-transform:uppercase}
+.search{position:relative;flex:0 1 230px}
+.search input{width:100%;padding:7px 11px 7px 30px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;outline:none;color:var(--ink)}
+.search input:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(29,77,67,.08)}
+.search::before{content:"⌕";position:absolute;left:11px;top:4px;color:var(--ink-3);font-size:15px}
+.prog{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.bar{width:104px;height:5px;border-radius:9px;background:#eae4d8;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-2),#3f7d6d);transition:width .35s}
+.btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12px;padding:5px 10px;border-radius:6px}
+.btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:212px 1fr;gap:40px}
+nav.side{position:sticky;top:62px;align-self:start;max-height:calc(100vh - 78px);overflow:auto;padding:22px 0 40px}
+nav.side .t{font-size:10.5px;letter-spacing:2px;color:var(--ink-3);margin:0 0 10px 8px;text-transform:uppercase}
+nav.side a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink-2);text-decoration:none;font-size:13.1px;line-height:1.45}
+nav.side a:hover{background:#f1ece1;color:var(--ink)}
+nav.side a.on{background:#fff;box-shadow:var(--shadow);color:var(--ink);font-weight:500}
+nav.side a .dot{width:6px;height:6px;border-radius:50%;border:1.5px solid #c9c2b4;flex:none}
+nav.side a.done .dot{background:var(--ok);border-color:var(--ok)}
+nav.side a .n{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--ink-3);width:16px;flex:none}
+main{padding:26px 0 90px;min-width:0}
+section.ch{margin:0 0 54px;scroll-margin-top:74px}
+section.ch[hidden]{display:none}
+.ch-head{display:flex;align-items:center;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ch-head .num{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--accent);letter-spacing:1px}
+.ch-head h2{font-size:21px;font-weight:700;flex:1}
+.ch-head .ratio{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ch-head .ratio.full{color:var(--ok)}
+.lead{font-size:15px;color:var(--ink-2);margin:0 0 14px;padding-left:13px;border-left:2px solid var(--gold)}
+.lead b{color:var(--ink)}
+.funcs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.funcs .lbl{font-size:11px;color:var(--ink-3);letter-spacing:1px;align-self:center;margin-right:2px}
+.chip{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink-2)}
+.chip.on{background:#eff4f1;border-color:#cfe0d7;color:var(--accent-2)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;transition:box-shadow .18s,border-color .18s}
+.card:hover{box-shadow:var(--shadow)}
+.card.known{border-color:#c6d9cf;background:#fcfdfb}
+.card.hide{display:none}
+.card .front{padding:12px 14px;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.card .front .k{flex:none;font-size:10px;letter-spacing:.5px;padding:2px 6px;border-radius:4px;margin-top:3px;background:#f2ede2;color:#7a5a12;font-family:ui-monospace,Menlo,monospace}
+.card .front .k.t2{background:#e8efe9;color:var(--accent-2)}
+.card .front .k.t3{background:#f7e9e4;color:var(--accent)}
+.card .front h3{font-size:14.8px;font-weight:700;flex:1}
+.card .front h3 small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.4px;font-weight:400;color:var(--ink-3);margin-top:3px;line-height:1.6}
+.card .front .tick{flex:none;font-size:12px;color:#c9c2b4;margin-top:2px}
+.card.known .front .tick{color:var(--ok)}
+.card .back{display:none;padding:0 14px 13px}
+.card.open .back{display:block}
+.row{display:grid;grid-template-columns:56px 1fr;gap:9px;padding:5px 0;border-top:1px dashed #eee8dc;font-size:13.6px;color:var(--ink-2)}
+.row:first-child{border-top:0}
+.row .lb{font-size:10.5px;letter-spacing:.5px;color:#fff;background:var(--ink-3);border-radius:3px;text-align:center;height:19px;line-height:19px;margin-top:2px;font-family:ui-monospace,monospace}
+.row.def .lb{background:var(--accent-2)}
+.row.did .lb{background:var(--accent)}
+.row.pos .lb{background:#8a6410}
+.row.warn .lb{background:#8c5a48}
+.row p{margin:0}
+.row strong{color:var(--ink)}
+.row code{font-family:ui-monospace,Menlo,monospace;font-size:11.8px;background:#f4f0e6;padding:1px 5px;border-radius:4px;color:#7a4a1c;word-break:break-all}
+.card .mark{border:1px solid var(--line);background:#fff;color:var(--ink-3);font-size:12px;padding:4px 10px;border-radius:5px;margin-top:10px}
+.card .mark:hover{border-color:var(--ok);color:var(--ok)}
+.card.known .mark{background:#eef5f0;border-color:#c6d9cf;color:var(--ok)}
+.quiz{margin-top:16px;background:#fff;border:1px dashed #d8d1c3;border-radius:9px;padding:14px 16px}
+.quiz .qh{font-size:11.5px;letter-spacing:1px;color:var(--ink-3);margin:0 0 10px;text-transform:uppercase}
+.q{margin:0 0 16px}
+.q:last-child{margin-bottom:0}
+.q .qt{font-size:14px;font-weight:500;margin:0 0 8px}
+.q .qt em{font-style:normal;color:var(--accent);font-family:ui-monospace,monospace;font-size:11.5px;margin-right:5px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;border:1px solid var(--line);background:#fdfcf9;color:var(--ink-2);padding:7px 11px;border-radius:6px;font-size:13.4px;line-height:1.6;transition:.15s}
+.opt:hover{border-color:var(--accent-2);background:#fff}
+.opt.pick-ok{background:#eef5f0;border-color:var(--ok);color:#1b4634}
+.opt.pick-bad{background:#fbeee9;border-color:var(--bad);color:#7a2d1a}
+.opt .mk{font-family:ui-monospace,monospace;font-size:11px;color:var(--ink-3);margin-right:6px}
+.explain{display:none;margin:8px 0 0;font-size:13px;color:var(--ink-2);background:#f8f5ee;padding:8px 11px;border-radius:5px}
+.q.answered .explain{display:block}
+table.tb{width:100%;border-collapse:collapse;background:#fff;font-size:13.3px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table.tb th{background:#f5f1e8;text-align:left;padding:8px 11px;font-weight:500;color:var(--ink-2);font-size:12.4px;letter-spacing:.4px}
+table.tb td{padding:8px 11px;border-top:1px solid #efeae0;vertical-align:top}
+table.tb tr.hide{display:none}
+table.tb td:first-child{font-weight:500;color:var(--ink)}
+table.tb code{font-family:ui-monospace,Menlo,monospace;font-size:11.8px;color:#7a4a1c;word-break:break-all}
+.terms{max-height:560px;overflow:auto;border-radius:8px}
+.note{background:#fdf8ec;border:1px solid #ecdfc0;border-radius:8px;padding:11px 14px;font-size:13.4px;color:#6b5320;margin:0 0 16px}
+.note b{color:#574113}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 34px;font-size:14px;color:var(--ink-2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-2);color:#fff;font-size:11.5px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace}
+.steps li b{color:var(--ink)}
+.nomatch{padding:24px;text-align:center;color:var(--ink-3);font-size:13.5px;display:none}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:0;padding:0 14px}
+  nav.side{position:static;max-height:none;display:flex;gap:6px;overflow:auto;padding:12px 0;border-bottom:1px solid var(--line)}
+  nav.side .t{display:none}
+  nav.side a{white-space:nowrap;font-size:12.4px;padding:5px 9px;border:1px solid var(--line)}
+  nav.side a .n{display:none}
+  main{padding-top:16px}
+  .ch-head h2{font-size:18px}
+  .row{grid-template-columns:50px 1fr}
+}
+@media print{
+  header.top,nav.side,.search,.mark,.btn-ghost,.quiz{display:none}
+  .wrap{grid-template-columns:1fr}
+  .card .back{display:block}
+  .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>知识脉络手册</b><span>用知识 → 做功能 → 讲清楚</span></div>
+    <div class="search"><input id="q" type="search" placeholder="搜知识点 / 功能 / 文件名…"></div>
+    <div class="prog"><span id="pnum">0 / 0</span><div class="bar"><i id="pbar"></i></div></div>
+    <button class="btn-ghost" id="reset">重置</button>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="side" id="nav">
+  <p class="t">知识脉络</p>
+  <a href="#ch1"><span class="n">01</span><span class="dot"></span>这张图的读法</a>
+  <a href="#ch2"><span class="n">02</span><span class="dot"></span>功能反查总表</a>
+  <a href="#ch3"><span class="n">03</span><span class="dot"></span>金融常识 → 对账与风控</a>
+  <a href="#ch4"><span class="n">04</span><span class="dot"></span>数据工程 → 快照与新鲜度</a>
+  <a href="#ch5"><span class="n">05</span><span class="dot"></span>统计验证 → 回测与剔除</a>
+  <a href="#ch6"><span class="n">06</span><span class="dot"></span>Agent 基础 → 观点生成</a>
+  <a href="#ch7"><span class="n">07</span><span class="dot"></span>RAG → 研报问答</a>
+  <a href="#ch8"><span class="n">08</span><span class="dot"></span>MCP → 对外给别人用</a>
+  <a href="#ch9"><span class="n">09</span><span class="dot"></span>多层编排 → 快答与深研</a>
+  <a href="#ch10"><span class="n">10</span><span class="dot"></span>评测 → 台账与记分卡</a>
+  <a href="#ch11"><span class="n">11</span><span class="dot"></span>产品思维 → 分层与边界</a>
+  <a href="#ch12"><span class="n">12</span><span class="dot"></span>工程交付 → 页面与上线</a>
+  <a href="#ch13"><span class="n">13</span><span class="dot"></span>术语总表（带用途）</a>
+  <a href="#ch14"><span class="n">14</span><span class="dot"></span>面试八问</a>
+</nav>
+
+<main id="main">
+
+<div class="nomatch" id="nomatch">没找到。换个词试试，比如「复权」「PF」「幂等」。</div>
+
+<!-- ===== 视图：01 读法 ===== -->
+<section class="ch" id="ch1" data-ch="1">
+  <div class="ch-head"><span class="num">01</span><h2>这张图的读法</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">全部知识只按一种方式组织：<b>这个知识是什么 → 我拿它做了什么功能 → 功能在哪个文件</b>。三行缺一行，就等于没学会。</p>
+
+  <div class="note"><b>为什么按"功能"编而不是按"学科"编：</b>面试和工作里没人问"你懂不懂多重检验"，他们问"你这个页面凭什么这么显示"。所以每个知识点都必须挂在一个真实功能上，反过来说，每个功能也必须能说出它靠哪几个知识点撑着。</div>
+
+  <div class="cards">
+    <div class="card" data-id="k0-1">
+      <div class="front"><span class="k">方法</span><h3>每张卡固定四行<small>是什么 / 做了什么 / 在哪 / 不懂会怎样</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>一句话定义，不用术语解释术语。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>我用这个知识做出了哪个具体功能，带数字。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>文件路径或表名。面试被追问时直接报这个。</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>缺了它会出什么错。这一行是给自己设的止损线。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k0-2">
+      <div class="front"><span class="k">方法</span><h3>三轮怎么刷<small>约 6 小时过完，隔天再刷一轮</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">第一轮</span><p>2 小时通读，只看卡片正面那句"我拿它做了什么"，建立功能索引。</p></div>
+        <div class="row def"><span class="lb">第二轮</span><p>3 小时展开读 + 做每章自测，答错就回翻对应卡。</p></div>
+        <div class="row def"><span class="lb">第三轮</span><p>隔一天，只刷没点"记住了"的卡。70 张里大概会剩 15 张，一小时够。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q1-1">
+      <p class="qt"><em>1.1</em>判断自己是否真掌握某个知识点，最硬的标准是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>能背出定义</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>能指出它撑起了哪个功能、在哪个文件、缺了会怎样</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>知道它属于哪个学科</button>
+      </div>
+      <p class="explain">定义谁都能搜到。能把知识和具体功能对上，才是你的东西。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：02 反查表 ===== -->
+<section class="ch" id="ch2" data-ch="2">
+  <div class="ch-head"><span class="num">02</span><h2>功能反查总表</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">先看全局：<b>每个功能后面站着哪几个知识点</b>。这张表是整本手册的骨架，后面 10 章就是把每一行展开讲。</p>
+
+  <table class="tb" id="revtable">
+    <thead><tr><th style="width:150px">我做的功能</th><th style="width:190px">靠哪些知识</th><th>落在哪</th></tr></thead>
+    <tbody>
+      <tr><td>观点对账</td><td>基准与超额、T+N 兑现期、中性带</td><td><code>views/AgentLedgerView.vue</code> · <code>agent_view</code> 表</td></tr>
+      <tr><td>观点记分卡</td><td>最小样本、Wilson 区间、胜率与盈亏比</td><td><code>scripts/agent_scorecard.py</code></td></tr>
+      <tr><td>每日观点生成</td><td>LangGraph 状态图、结构化输出、工具调用</td><td><code>invest-agent/</code> · <code>scripts/agent_loop.sh</code></td></tr>
+      <tr><td>研报问答</td><td>RAG 三件套（切块/向量/重排）、护栏</td><td><code>rag-agent/</code></td></tr>
+      <tr><td>行情快问快答</td><td>Function Calling、反应式路由</td><td><code>fc-data-assistant/</code></td></tr>
+      <tr><td>对外工具接口</td><td>MCP 协议、只读桥</td><td><code>invest-mcp/</code> · <code>mcp_bridge.py</code></td></tr>
+      <tr><td>难度路由</td><td>反应式 vs 深思熟虑、延迟预算</td><td><code>hybrid-advisor/</code></td></tr>
+      <tr><td>收益拆成三块</td><td>年化/回撤/波动、成本前置</td><td><code>views/AttributionView.vue</code></td></tr>
+      <tr><td>风险开关</td><td>最大回撤、状态标签的正确用法</td><td><code>views/RegimeCard.vue</code></td></tr>
+      <tr><td>观察榜与剔除</td><td>因子 IC、多重检验、财务勾稽</td><td><code>views/RejectedView.vue</code></td></tr>
+      <tr><td>数据新鲜度徽章</td><td>快照、落后交易日、点时正确</td><td><code>views/QuantView.vue</code> 各数据格</td></tr>
+      <tr><td>财务面板</td><td>三类数据、披露日与报告期</td><td><code>components/FinancePanel.vue</code></td></tr>
+      <tr><td>会员四档与额度</td><td>工具/投顾边界、分层设计</td><td><code>src/qframe/auth/service.py</code></td></tr>
+      <tr><td>全站口语文案</td><td>可核对性、负结论只讲一次</td><td><code>views/GuideView.vue</code> · <code>src/guide.js</code></td></tr>
+      <tr><td>26 个页面与导航</td><td>信息架构、状态管理</td><td><code>webapp/src/App.vue</code></td></tr>
+      <tr><td>一条命令上线</td><td>构建产物、systemd、健康检查</td><td><code>scripts/deploy.sh</code></td></tr>
+      <tr><td>每天自动跑</td><td>定时任务、幂等写库</td><td><code>com.qframe.agentloop.plist</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:16px"><b>怎么用这张表：</b>面试前闭眼指着任意一行，能说出"这个功能靠哪三个知识、缺一个会怎样"，就算过关。</div>
+</section>
+
+<!-- ===== 视图：03 金融常识 ===== -->
+<section class="ch" id="ch3" data-ch="3">
+  <div class="ch-head"><span class="num">03</span><h2>金融常识 → 对账与风控</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章的知识全部服务于一个功能：<b>判断一条观点到期算不算对</b>，以及怎么不被自己骗。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点对账</span><span class="chip">收益拆成三块</span><span class="chip">风险开关</span><span class="chip">观察榜剔除</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k2-1">
+      <div class="front"><span class="k">基础</span><h3>标的、指数、ETF<small>我做的：全站标的搜索与行情图</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>股票是一家公司的所有权碎片；指数是一篮股票的加权平均，代表市场整体；ETF 是能在交易所买卖、跟踪指数的基金。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>六个标的的观察池（沪深300ETF、黄金ETF、半导体ETF、宁德、茅台、紫金），每个都要能取到行情、算均线、画图。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>theme_universe.py</code> 定义标的池；<code>views/QuantView.vue</code> 展示</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把 ETF 当股票分析基本面，或者拿指数点位当可成交价格——虚拟盘里就出现过一笔"按指数点成交"的死单。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-2">
+      <div class="front"><span class="k">基础</span><h3>复权<small>我做的：所有价格统一口径</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>分红送股会让价格机械性断层，复权就是把历史价格修正到同一口径。前复权看走势，后复权算真实收益。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>行情落库与回测、图形全部走同一口径，避免出现"10 送 10 后算出 −50%"的假暴跌。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>daily_snapshot.py</code> 取数时统一；<code>backtest/</code> 消费</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>回测收益直接是错的，而且错得很像真的：曲线平滑、回撤合理，只是数字全偏。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-3">
+      <div class="front"><span class="k">核心</span><h3>基准与超额<small>我做的：对账的唯一判据</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>基准是参照物（这里固定沪深300）；超额 = 标的收益 − 基准收益，衡量"跑赢多少"。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>观点对账规则：看多的标的 T+5 相对沪深300 超额为正算对，看空的超额为负算对。页面上列名直接写"多赚 / 少赚"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>views/AgentLedgerView.vue</code> · <code>agent_view</code> 表 · <code>agent_scorecard.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会拿绝对涨跌判对错：牛市里看多全对，产品变成算命，台账失去全部价值。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-4">
+      <div class="front"><span class="k">基础</span><h3>年化、最大回撤、波动<small>我做的：收益拆成三块 + 风险开关卡片</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>年化把不同时长折算成一年口径；最大回撤是从峰值跌到谷底的幅度；波动率是收益抖动程度。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>收益归因页把总收益拆成市场、行业、个股三块，每块标年化与回撤；风险开关卡片直接给"回撤 −58.5% → −15.3%，年化 0.6%"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>views/AttributionView.vue</code>、<code>views/RegimeCard.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>只报年化不报回撤，就是行业里最常见的忽悠方式；而且自己也判断不出一个策略是"能拿"还是"不能拿"。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-5">
+      <div class="front"><span class="k">基础</span><h3>胜率与盈亏比<small>我做的：为什么否掉日线择时</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>胜率是赚钱交易占比；盈亏比是平均盈利÷平均亏损。两者必须一起看：胜率 38.7% 时，盈亏比要超过约 1.58 才不亏。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>实测日线择时胜率 38.7%、年化 −0.18%——正好卡在"差一点点"的位置，于是把它写成负结论，而不是调参到好看。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>backtest/</code> 回测输出 · <code>docs/产品/八周复盘.md</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会看到"胜率 60%"就以为策略好用，看不到它每次赢一点、亏一大笔。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-6">
+      <div class="front"><span class="k">核心</span><h3>交易成本：6.77%/年<small>我做的：成本前置测算</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>佣金、印花税、买卖价差、冲击成本四项之和。按换手频率折算，这套系统的 A 股双边摩擦约 6.77%/年。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>把成本做成独立测算脚本，所有策略先扣成本再评估；回测年化 8% 的策略扣完只剩约 1.2%。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/cost_model_study.py</code>、<code>docs/技术/资讯链路口径.md</code> 邻域文档</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会做出一个"回测年化 12%"的产品，用户实盘一片绿，然后没人再信你任何一个数字。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-7">
+      <div class="front"><span class="k">细节</span><h3>停牌、涨跌停、流动性<small>我做的：模拟盘成交假设与"不顺延"</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>停牌期间无法交易；涨跌停封板时买不进卖不出；流动性决定你的单子会不会把价格推走。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>回测里停牌<strong>不顺延</strong>——该算的收益照算，不许假装"推迟到复牌结算"来美化净值；页面在对应数据格挂停牌提示。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>模拟盘引擎 <code>quant/</code> · <code>views/QuantView.vue</code> 的 tooltip</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>回测里能买到跌停板上的票，收益凭空变好——这是最廉价也最常见的作弊。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k2-8">
+      <div class="front"><span class="k">陷阱</span><h3>前视偏差与幸存者偏差<small>我做的：点时取数规则</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>前视偏差=用了当时拿不到的信息；幸存者偏差=只统计还活着的标的，退市的自动消失。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>财务数据严格按披露日入可用池：2025 年报（披露于 2026-04）不允许出现在 2026 年 1 月的回测里。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>fundamental/</code> 取数层 · <code>docs/数据字典.md</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>不需要任何技术，光靠"数据没对齐时间"就能把年化从 3% 做到 30%，然后拿去骗人或者骗自己。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q3-1">
+      <p class="qt"><em>3.1</em>为什么对账必须用"相对沪深300 的超额"，不能用绝对涨跌？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>绝对涨跌不好算</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>牛市里看多全"对"，无法区分判断力和市场行情</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>基准数据更便宜</button>
+      </div>
+      <p class="explain">扣掉市场因素，剩下的才是你的判断值多少钱。</p>
+    </div>
+    <div class="q" data-qid="q3-2">
+      <p class="qt"><em>3.2</em>某策略回测年化 8%、换手较高，最该先补的一步是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>扣掉约 6.77%/年的摩擦成本，再看还剩多少</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>加大杠杆提高收益</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>换个更长的时间段重测</button>
+      </div>
+      <p class="explain">扣完只剩约 1.2%，这个策略在结论上就已经不成立了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：04 数据工程 ===== -->
+<section class="ch" id="ch4" data-ch="4">
+  <div class="ch-head"><span class="num">04</span><h2>数据工程 → 快照与新鲜度</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章解决一个功能：<b>让页面上的每个数字都能被追问到源头</b>。做不到，就不该显示它。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">每日行情快照</span><span class="chip">数据新鲜度徽章</span><span class="chip">财务面板</span><span class="chip">数据字典</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k3-1">
+      <div class="front"><span class="k">数据</span><h3>三类数据的更新节奏<small>我做的：分域取数与分域展示</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>行情日频（每天一根 K 线）、财务季频（且披露日≠报告期）、资讯随时（最脏）。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>三套取数脚本分开跑：行情 18:30 快照、财务按季更新入可用池、资讯按抓取时间戳标记新旧。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>fetch_news.py</code>、<code>fetch_reports.py</code>、<code>daily_snapshot.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把三类混成一个"更新时间"，然后永远说不清"这个页面上的数是几点钟的"。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k3-2">
+      <div class="front"><span class="k">数据</span><h3>快照：每天固定时刻落库<small>我做的：daily_snapshot.py --task fetch</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>在固定时刻把当天需要的数据存一份到本地库，后续所有读取都从库里拿。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>收盘后一次性刷 6 个标的 + 基准，页面打开时不再现场拉接口，速度从秒级到毫秒级，且结果可复现。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/daily_snapshot.py</code> · 定时任务 18:30 · <code>data/qframe.db</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>页面打开就去拉外部接口：慢、会失败、昨天的数今天再看变了，用户第一反应是"这系统不准"。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k3-3">
+      <div class="front"><span class="k">细节</span><h3>「落后 N 个交易日」<small>我做的：全站新鲜度徽章</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>数据最后更新日与最新交易日之间的工作日差，用来表达"这是几手信息"。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>每个数据格按当前库里的最新日期算差值，超过阈值就挂"数据落后 N 个交易日"角标，而不是假装是今天的。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>后端 <code>_data_freshness()</code> · 前端各 <code>views/*.vue</code> 的徽章</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>数据一停摆（虚拟盘就停过 24 天），页面还显示得跟活的一样，这是最伤信任的一种失败。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k3-4">
+      <div class="front"><span class="k">数据</span><h3>点时正确（point-in-time）<small>我做的：财务可用池规则</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>任何一条数据只有到了"公开可得"的那一天，才允许被当时的研究使用。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>年报按披露日入池：2025 年报在 2026-04 才可用。回测和页面都遵守同一条规则。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>fundamental/</code> 与 <code>fundamentals/</code> 的取数函数</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>就是第 03 章那个前视偏差的实际发生地。所有漂亮的回测都可能是这么来的。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k3-5">
+      <div class="front"><span class="k">治理</span><h3>数据字典：口径的唯一解释权<small>我做的：docs/数据字典.md</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>规定每个字段的含义、单位、算法。改口径必须改字典，字典是唯一事实源。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>把超额、回撤、成本、命中率等十几个高频字段写成文档，前端文案与后端计算都以此为准。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>docs/数据字典.md</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>三个月后你会对着自己的代码猜"这个 excess 到底减的是基准还是无风险利率"，然后算错还理直气壮。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k3-6">
+      <div class="front"><span class="k">接口</span><h3>只读桥：给外部一个只看不改的入口<small>我做的：mcp_bridge.py</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>把内部能力包成只读接口：能查、能算，不能写、不能下单。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>MCP Server 与外部调用方全部走只读桥，最坏情况是查到旧数据，不会误改库。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>src/qframe/mcp_bridge.py</code> · <code>src/qframe/browser_bridge.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>把写操作暴露给模型，一次幻觉就能改掉你的持仓记录。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q4-1">
+      <p class="qt"><em>4.1</em>页面上的数据停在 3 天前，正确做法是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>标注"数据落后 3 个交易日"，照实显示</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>直接当今天的数显示，用户看不出来</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>隐藏这个数据格</button>
+      </div>
+      <p class="explain">诚实标注是这个产品唯一的信任资产。藏起来会让人以为功能消失了，冒充新的会彻底失去信任。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：05 统计验证 ===== -->
+<section class="ch" id="ch5" data-ch="5">
+  <div class="ch-head"><span class="num">05</span><h2>统计验证 → 回测与剔除</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章的知识用来干一件很反直觉的事：<b>证明自己的策略不行，并且把这个结论写进产品</b>。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">回测报告</span><span class="chip">参数网格检验</span><span class="chip">观察榜剔除</span><span class="chip">记分卡门槛</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k4-1">
+      <div class="front"><span class="k">验证</span><h3>回测<small>我做的：策略评估流水线</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>用历史数据重放一组买卖规则，回答"这个规则过去成不成立"。它不预测未来。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>一套可复跑的评估流程：取数 → 生成买卖信号 → 扣成本 → 出年化/回撤/胜率/PF。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>src/qframe/backtest/</code> · <code>scripts/daily_simulate.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把回测当成"证明未来也能赚"，然后拿着一条漂亮曲线去做真实决策。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k4-2">
+      <div class="front"><span class="k">验证</span><h3>样本内 / 样本外<small>我做的：54 组参数网格检验</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>调参用的那段叫样本内，调完参数后再拿没见过的那段验证叫样本外，只有样本外作数。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>跑 54 组参数，样本内看起来都能赚，样本外 PF 全部回落到 1.0 附近——等于没有优势，于是写负结论。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/factor_study.py</code>、<code>backtest/</code> 的样本切分</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>你会把"参数刚好对上历史"当成"策略有效"，这是整个行业最常见的自欺。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k4-3">
+      <div class="front"><span class="k">验证</span><h3>PF 盈亏因子<small>我做的：策略有效性的主指标</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>PF = 总盈利 ÷ 总亏损。等于 1 表示白忙；大于 1.3 才算有点东西。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>用它而不是胜率做主判断，因为它同时包含"赢多少"和"输多少"。网格检验的核心结论就是"样本外 PF≈1.0"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>回测输出指标 · <code>docs/产品/八周复盘.md</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会被"胜率高"迷惑：赢九次一块钱、输一次十块钱，胜率 90% 也是亏的。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k4-4">
+      <div class="front"><span class="k">核心</span><h3>p 值与多重检验<small>我做的：24 组行业检验全部不显著</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>p 值是"策略无效时看到当前结果的概率"，小于 0.05 常称显著。测很多组时，即使全都无效，也会按误判率冒出几个"显著"——这就是多重检验问题。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>对 24 组行业轮动做检验，p&lt;0.05 的数量是 <strong>0</strong>。连随机能蒙出来的都没有，说明效应极弱，于是页面写"实测：行业排序在样本外没有稳定优势"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/find_sectors.py</code>、<code>industry/</code> · <code>views/RejectedView.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>测 24 次看到 1 个显著就兴奋，其实那是 24×0.05=1.2 的期望假阳性，纯属运气。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k4-5">
+      <div class="front"><span class="k">验证</span><h3>因子与 IC<small>我做的：观察榜打分与排序</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>因子是能打分的指标（动量、估值倒数等）；IC 是因子分数与未来收益的相关系数，长期稳定在 0.03 以上已算可用。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>观察榜给标的排分并显示分项，评分逻辑可解释，页面标注"观察用"而不是"推荐"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/factor_ic.py</code>、<code>factors/</code> · <code>views/RecommendView.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把"排序"当成"预测"，用户按榜买入亏了，你连为什么亏都说不清。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k4-6">
+      <div class="front"><span class="k">结论</span><h3>状态标签只能当刹车<small>我做的：风险开关卡片</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>系统给市场打状态标签（趋势/震荡）。能不能用它选股，要靠分组检验；能不能用它控风险，要看回撤变化。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>实测：分组选股收益不稳定（不能用）；触发时降仓位，最大回撤从 −58.5% 压到 −15.3%（能用）。代价是年化只剩 0.6%。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>views/RegimeCard.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把一个风控开关包装成选股信号卖，然后被用户的历史净值打脸。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k4-7">
+      <div class="front"><span class="k">纪律</span><h3>结论纪律：负结论也是交付物<small>我做的：全站文案的诚实口径</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>测出来没用就写"没用"，并写进产品，而不是删掉换个参数再试到好看为止。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>把三条负结论（择时无效、网格过拟合、行业无 alpha）写进页面与复盘文档，成为产品可信度的一部分。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>views/GuideView.vue</code> · <code>docs/产品/八周复盘.md</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>你会不断给自己造"新版本"，每个版本都有一点希望，两年后一无所获。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q5-1">
+      <p class="qt"><em>5.1</em>54 组参数样本内都赚、样本外 PF 全回落到 1.0，说明什么？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>样本内过拟合，参数记住了历史噪音</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>样本外数据有问题</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>市场风格变了，再等一年就好</button>
+      </div>
+      <p class="explain">"内好外平"是过拟合的标准指纹，不是市场问题。</p>
+    </div>
+    <div class="q" data-qid="q5-2">
+      <p class="qt"><em>5.2</em>24 组检验里一组都不显著，为什么反而值得写进产品？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>显得谦虚</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>连期望中的假阳性都没出现，是强证据，能建立信任</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>因为监管要求披露</button>
+      </div>
+      <p class="explain">敢公开失败结论的人，正面结论才可信。这是产品层面最稀缺的东西。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：06 Agent ===== -->
+<section class="ch" id="ch6" data-ch="6">
+  <div class="ch-head"><span class="num">06</span><h2>Agent 基础 → 观点生成</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章的知识用来做出<b>每天六条、结构固定、能入库对账的观点</b>。核心不是让模型聪明，是让它受约束。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点生成</span><span class="chip">结构化输出</span><span class="chip">每日闭环脚本</span><span class="chip">研究助手</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k5-1">
+      <div class="front"><span class="k">模型</span><h3>大模型与幻觉<small>我做的：三道防幻觉闸</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>模型本质是在做概率续写，所以能写出语法完美、事实错误的内容，这就是幻觉。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>不让它自己算数（数字全部来自事实层）、不让它自由发挥（固定三档方向）、不让它逃避（禁止滥用"震荡"）。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-agent/src/invest_agent/</code> 的 <code>graph.py</code>、<code>memory.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会花大量时间调提示词"求它别胡说"，而正确解法是把胡说这件事从结构上堵死。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k5-2">
+      <div class="front"><span class="k">结构</span><h3>结构化输出<small>我做的：方向三档 + 把握三档</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>要求模型按固定字段填值，而不是自由写一段话，这样结果能入库、能统计、能对账。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>观点固定四要素：标的、日期、方向（看多/看空/震荡）、把握（高/中/低）。缺一个就无法结算。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>memory.py</code> 的解析函数（还专门放宽过格式，因为模型会写成"方向看多，置信度高"）</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>拿到的是一段散文，无法入库，最后只能人工抄，闭环就断了。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k5-3">
+      <div class="front"><span class="k">能力</span><h3>工具调用（Function Calling）<small>我做的：5 个行情工具</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>你给模型一份工具清单，它在需要时输出"调哪个、传什么参数"，由程序执行后把结果喂回去。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>5 个工具覆盖行情、均线、涨跌统计等，覆盖 728 只标的，平均 3 步答完一个问题。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>fc-data-assistant/</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会让模型自己"估"一个收盘价——它估得很像真的，而且你没法一眼看出来。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k5-4">
+      <div class="front"><span class="k">范式</span><h3>ReAct 与 Plan-and-Solve<small>我做的：两种范式各用一处</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>ReAct 是"想一步→做一步→看结果"的循环；Plan-and-Solve 是先列完整计划再逐步执行。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>查数类问题用 ReAct（灵活、快）；出报告用 Plan-and-Solve（步骤可见、可中断、可缓存）。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>fc-data-assistant/</code>（ReAct）· <code>invest-agent/</code>（Plan-and-Solve）</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会用 ReAct 硬做出报告任务：绕圈、贵、每次结果不一样，还说不清走到哪一步了。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k5-5">
+      <div class="front"><span class="k">框架</span><h3>LangGraph：把流程画成状态图<small>我做的：取数→生成→校验→落库</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>节点是步骤、边是跳转，可以在任意节点暂停、存档（checkpoint）、重试、退回上一步。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>投研 Agent 的图：取数 → 分析 → 写观点 → 校验 → 落库；校验不过退回重写，这是"环"，链式调用写不出来。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-agent/src/invest_agent/graph.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会用 if-else 手搓一个状态机，然后发现自己要处理重试、断点、并发，最后写成一个不可维护的怪物。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k5-6">
+      <div class="front"><span class="k">稳定</span><h3>三种典型失败与对策<small>我做的：入口转换 + 幂等 + 步数上限</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>选错工具、参数错、该停不停。三种都常见，且都不是"模型不够聪明"能解决的。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>入口统一转换代码格式（带前缀 → 6 位）；写库幂等（同一交易日同一标的只入账一次）；设最大步数兜底。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest_agent/data.py</code> 的 <code>_code()</code> · <code>memory.py</code> 写入</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会出现"跑两遍就多两条重复观点"，你的胜率统计从此全是脏数据。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k5-7">
+      <div class="front"><span class="k">成本</span><h3>单份成本约 ¥0.01<small>我做的：模型分工与上下文控制</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>成本 ≈ 输入长度 × 单价 + 输出长度 × 单价，所以控制上下文长度是控制成本的主要手段。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>小模型做抽取分类，大模型只写结论；上下文只放检索到的片段，不塞全文。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-agent/</code> 模型配置 · <code>docs/产品/</code> 成本测算</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把整份年报塞进上下文，单次成本涨几十倍，然后得出"这东西没法商业化"的错误结论。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q6-1">
+      <p class="qt"><em>6.1</em>模型总把观点写成"震荡"，最有效的修法是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>换更大的模型</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>收紧枚举并加模板约束，逼它必须给方向</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>在提示词里说"请认真一点"</button>
+      </div>
+      <p class="explain">这是约束问题，不是智力问题。改结构比改语气有效。</p>
+    </div>
+    <div class="q" data-qid="q6-2">
+      <p class="qt"><em>6.2</em>为什么写库要做幂等？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>重跑或重试时不产生重复观点，统计才干净</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>能提高模型速度</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>能降低调用成本</button>
+      </div>
+      <p class="explain">补跑、重试、定时任务撞车都会重复执行。没有幂等，台账第二天就脏了。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：07 RAG ===== -->
+<section class="ch" id="ch7" data-ch="7">
+  <div class="ch-head"><span class="num">07</span><h2>RAG → 研报问答</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章做的是一个功能：<b>问一句话，能指到研报里那一段</b>，而不是给一段像模像样的废话。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">研报问答</span><span class="chip">FAQ 护栏</span><span class="chip">结论卡引用</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k6-1">
+      <div class="front"><span class="k">RAG</span><h3>为什么不能把全文塞进去<small>我做的：检索式问答链路</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>上下文有长度上限且按量计费，长文还会稀释注意力。RAG 的思路是只取相关片段。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>把研报、年报切块入库，提问时取回最相关的几段连同问题一起交给模型，回答里能指回原文。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>rag-agent/</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会以为"上百万上下文"解决了问题，实际上成本高十倍、准度还降了。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k6-2">
+      <div class="front"><span class="k">RAG</span><h3>切块与重叠<small>我做的：按语义边界切分</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>把长文档切成几百字一段，相邻段留一部分重叠，避免一句话被拦腰截断。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>切块策略按段落和标题边界走，保证每一块单独拿出来也能读懂。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>rag-agent/</code> 的切片模块</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>检索回来的片段缺主语、缺表头，模型只能猜，答得通顺但错。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k6-3">
+      <div class="front"><span class="k">RAG</span><h3>Embedding 与向量检索<small>我做的：语义检索</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>把文本变成向量，语义相近的距离近。所以搜"毛利率下滑"能命中写着"盈利能力承压"的段落。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>用向量检索替代关键词匹配，跨过研报里的同义改写。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>rag-agent/</code> 检索层</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>用户问"赚不赚钱"，你的关键词搜索一条都召回不了。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k6-4">
+      <div class="front"><span class="k">RAG</span><h3>重排（rerank）<small>我做的：召回 20 条取前 5</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>向量检索快但粗，先取回一批候选，再用更贵的模型重新精排。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>两步走：粗召回 20 条 → 重排取前 5 条给主模型，在成本和精度之间取平衡。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>rag-agent/</code> 的 rerank 环节</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>要么精度差（只做向量），要么贵且慢（全部精排）。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k6-5">
+      <div class="front"><span class="k">RAG</span><h3>护栏：FAQ 直答 + 无依据拒答<small>我做的：8/8 命中、0.1 秒返回</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>高频问题不走模型直接答；检索不到依据时明确说"资料里没有"。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>8 条 FAQ 全部命中、命中耗时约 0.1 秒；完整检索链路 3.2–3.9 秒；78 个用例通过率 90%。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>rag-agent/</code> 的 FAQ 层与拒答逻辑</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>投研场景里编一个数字出来，代价远高于说"没有"。这一条是产品能不能收费的分水岭。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k6-6">
+      <div class="front"><span class="k">RAG</span><h3>分两段评测<small>我做的：检索层与生成层分开测</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>检索层看"答案所在的段落有没有被召回"；生成层看"有没有依据、有没有答非所问"。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>78 个用例分层覆盖，出问题时能立刻判断是"没找到"还是"找到了说错"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>rag-agent/</code> 测试用例 · <code>agent-portfolio</code> 指标</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>只会说"答得不太准"，没法定位是检索还是生成的问题，只能瞎调。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q7-1">
+      <p class="qt"><em>7.1</em>用户问的问题文档里没有答案，正确做法是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>让模型凭常识回答</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>明确说资料里没有，并给出能查到的相关内容</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>返回最接近的一段让用户自己判断</button>
+      </div>
+      <p class="explain">拒答是能力。C 看起来体贴，实际是把判断责任推给用户，仍然会误导。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：08 MCP ===== -->
+<section class="ch" id="ch8" data-ch="8">
+  <div class="ch-head"><span class="num">08</span><h2>MCP → 对外给别人用</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章做的是一个功能：<b>让别人在 Cursor 之类的客户端里，直接调用我的投研能力</b>，而不用我给他们写对接代码。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">MCP Server</span><span class="chip">只读工具桥</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k7-1">
+      <div class="front"><span class="k">MCP</span><h3>N×M 变 N+M<small>我做的：3 个工具的标准封装</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>没有统一协议时，每个数据源 × 每个客户端都要单独对接；有协议后各自实现一次即可。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>3 个工具封成 MCP Server，24 个用例通过率 93%，在 Cursor 里实测全部可调。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-mcp/</code> · <code>python -m invest_mcp.server</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>每来一个新客户就写一套胶水代码，接单永远做不大。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k7-2">
+      <div class="front"><span class="k">MCP</span><h3>tools / resources / prompts<small>我做的：只做 tools</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>三类要素：可被调用的函数、可被读取的数据、预置的提示模板。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>只做 tools（查行情、算指标、取观点），因为这三类里只有 tools 是"模型需要主动决策"的。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-mcp/</code> 工具定义</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把所有东西都做成 resource，结果模型只能"读"不能"判断该读什么"，能力没交出去。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k7-3">
+      <div class="front"><span class="k">MCP</span><h3>与 REST 的本质区别<small>我做的：自描述能力清单</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>REST 要人读文档、手写调用；MCP 的 Server 会自报"我有哪些工具、要什么参数"，客户端自动拿到。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>工具描述写得像给人看的说明书，模型据此自己选工具——所以描述质量直接决定调用准确率。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-mcp/</code> 的 tool schema</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把 REST 的参数名直接搬过来（<code>start</code>/<code>end</code>/<code>limit</code>），模型看不懂，选错工具。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k7-4">
+      <div class="front"><span class="k">安全</span><h3>只读设计<small>我做的：mcp_bridge 只读</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>对外暴露的能力只允许"读"，所有写操作留在内部、由人触发。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>MCP 侧与网页取证侧全部只读：不登录、不提交表单、不写库、不下单。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>mcp_bridge.py</code> · <code>browser_bridge.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>一次工具调用出错，可能改掉用户持仓或台账历史，无法回滚。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q8-1">
+      <p class="qt"><em>8.1</em>MCP 相比写 REST 接口，最大价值是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>更快</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>更安全</button>
+        <button class="opt" data-ok="1"><span class="mk">C</span>能力可被发现与描述，模型能自己选工具</button>
+      </div>
+      <p class="explain">价值在"自描述"，让 Agent 不需要人预先写调用代码。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：09 多层 ===== -->
+<section class="ch" id="ch9" data-ch="9">
+  <div class="ch-head"><span class="num">09</span><h2>多层编排 → 快答与深研</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章做的是取舍：<b>什么问题值得花 30 秒，什么问题必须 1 秒内回</b>。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">难度路由</span><span class="chip">反应式快答</span><span class="chip">深思熟虑报告</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k8-1">
+      <div class="front"><span class="k">架构</span><h3>反应式 vs 深思熟虑<small>我做的：0.6 秒与 28.6 秒两条路</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>反应式：一次工具调用直接答。深思熟虑：多步规划、检索、写作、校验。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>两条路都实现并对齐口径：查数 0.6 秒，出报告 28.6 秒，用户感知的是"该快的快、该深的深"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>hybrid-advisor/</code> 的三层结构</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>全走慢路，用户等 30 秒看一个收盘价；全走快路，报告任务永远答不完整。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k8-2">
+      <div class="front"><span class="k">架构</span><h3>路由层<small>我做的：20 题判定全对</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>先判断问题类型（查数 / 分析 / 闲聊），再分派给对应处理层。任务很窄，用便宜模型或规则就够。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>20 个问题的路由判定全部正确，28 个用例通过率 83%；路由错了整条链就白跑，所以单独评测。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>hybrid-advisor/</code> 协调层</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把路由和主模型合成一个调用：贵、慢、还无法单独定位错误。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k8-3">
+      <div class="front"><span class="k">体验</span><h3>延迟预算<small>我做的：分步回显</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>1 秒内算即时，3 秒内可接受，10 秒以上必须给进度反馈，否则用户以为卡死。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>慢任务先出取数结果、再出分析、最后出结论，让等待被看见。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>前端 <code>views/ResearchView.vue</code>、<code>components/AgentDock.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会用一个转圈动画扛 28 秒，用户三次之后就不来了。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k8-4">
+      <div class="front"><span class="k">成本</span><h3>便宜层兜住大多数请求<small>我做的：默认走快路</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>按请求分布设计：80% 的请求应该是简单问题，让它们走便宜路径，成本才可控。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>默认反应式，只有明确需要分析的问题才升级；升级条件写在路由规则里，不靠模型自由判断。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>hybrid-advisor/</code> 路由规则</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>所有请求都走深思熟虑，单用户月成本可能超过订阅费，越用越亏。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q9-1">
+      <p class="qt"><em>9.1</em>"茅台今天收盘多少"该走哪条路？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>反应式，一次查数直接答</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>深思熟虑，先做完整基本面分析</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>两条都跑取更好的</button>
+      </div>
+      <p class="explain">确定性任务走慢路，等于让用户等 30 秒看一个数字。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：10 评测 ===== -->
+<section class="ch" id="ch10" data-ch="10">
+  <div class="ch-head"><span class="num">10</span><h2>评测 → 台账与记分卡</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章是整套系统的灵魂：<b>我怎么知道自己错了</b>。面试里最能拉开差距的就是这一块。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点台账</span><span class="chip">到期对账</span><span class="chip">记分卡</span><span class="chip">最小样本门槛</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k9-1">
+      <div class="front"><span class="k">评测</span><h3>评测的第一要求是可重复<small>我做的：固定口径的对账流程</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>同一批输入、同一套判据、每次结果可比。否则你无法比较两个版本谁更好。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>对账判据写死在代码里（基准、兑现期、中性带），任何人任何时候跑，结果一致。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/agent_scorecard.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>"感觉这次更准"会随心情漂移，你永远不知道改版是变好还是变坏。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k9-2">
+      <div class="front"><span class="k">评测</span><h3>观点四要素<small>我做的：agent_view 表结构</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>标的、日期、方向、把握。四个缺一个就无法结算。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>建表时就按四要素设计，缺字段的记录不允许入库；现有 6 条观点中 5 条方向性、1 条震荡。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>agent_view</code> 表 · <code>views/AgentLedgerView.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>没有日期就不知道何时到期，没有把握就没法分级评估，整套评测无从谈起。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k9-3">
+      <div class="front"><span class="k">评测</span><h3>T+5 / T+10 / T+20<small>我做的：按兑现期结算</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>观点入账后第 5/10/20 个交易日各结算一次，看相对基准超额是否符合方向。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>三个兑现期都支持，页面按"已对账 / 待对账"分组；最早一批 T+5 在 2026-12-25 出结果。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>agent_scorecard.py</code> · <code>views/AgentLedgerView.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会拿"昨天说的、今天涨了"当验证成功——一天的时间尺度上，涨跌基本是噪音。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k9-4">
+      <div class="front"><span class="k">严谨</span><h3>中性带：2% 以内不判<small>我做的：0.02 死区</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>超额幅度太小时无法区分"判断力"和"噪音"，设一个区间记为中性，不算对也不算错。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>超额绝对值小于 2% 记为中性；代价是有效样本变少，收益是结论更硬。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>agent_scorecard.py</code> 常量</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把 0.1% 的超额算成"命中"，命中率立刻虚高，然后你自己先信了。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k9-5">
+      <div class="front"><span class="k">严谨</span><h3>最小样本：20 条以下不下结论<small>我做的：记分卡硬门槛</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>样本太小时比例没有意义，随机波动就能造出 67%。所以设门槛，不到只列数不下结论。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>记分卡 MIN_SAMPLE=20，页面摘要里的样本门槛取 30；不足时只显示条数与"待对账"。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>agent_scorecard.py</code> · <code>report/headlines.py</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会拿 4/6 当"命中率 67%"宣传，等样本到 100 条时打回原形，信誉一次性用完。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k9-6">
+      <div class="front"><span class="k">严谨</span><h3>Wilson 区间<small>我做的：给比例加误差带</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>小样本的比例不能当点值用。Wilson 区间给出真实比例的合理范围。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>6 条里对 4 条，区间可能横跨 30%–90%——区间这么宽，就说明现在不能下结论。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>记分卡统计逻辑</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会以为"67%"是个精确事实，其实它连方向都不确定。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k9-7">
+      <div class="front"><span class="k">闭环</span><h3>生成→入账→对账→记分卡<small>我做的：一条命令跑完</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>把"出观点"和"评观点"接成自动流程，否则评测永远靠人记得去做。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p><code>agent_loop.sh</code> 四步：刷行情 → 生成观点 → 写台账 → 对账；每天 19:30 自动跑，非交易日可 <code>AGENT_LOOP_FORCE=1</code> 补跑。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/agent_loop.sh</code> · <code>com.qframe.agentloop.plist</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会做成一次性 demo：跑一次很惊艳，然后永远没人再跑第二次。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q10-1">
+      <p class="qt"><em>10.1</em>6 条观点里 4 条对，能说"命中率 67%、系统有效"吗？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>可以，数字摆在那里</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>不行，样本低于 20，区间宽到没有意义</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>可以，但加个免责声明</button>
+      </div>
+      <p class="explain">小样本比例是幻觉。设门槛是为了不让自己先被骗。</p>
+    </div>
+    <div class="q" data-qid="q10-2">
+      <p class="qt"><em>10.2</em>为什么要设 2% 的中性带？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>幅度太小分不清判断力和噪音</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>为了让数字好看</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>为了减少计算量</button>
+      </div>
+      <p class="explain">中性带的代价是样本更少，换来的是结论更硬。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：11 产品 ===== -->
+<section class="ch" id="ch11" data-ch="11">
+  <div class="ch-head"><span class="num">11</span><h2>产品思维 → 分层与边界</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章做的是功能之外的判断：<b>哪些话能说、哪些钱能收、哪些东西不能给</b>。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">会员四档</span><span class="chip">额度显示</span><span class="chip">说明页</span><span class="chip">单标的页（缺口）</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k10-1">
+      <div class="front"><span class="k">边界</span><h3>工具与投顾的界线<small>我做的：全站禁用目标价与仓位</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>工具提供数据、计算、记录，结论由用户自己做；投顾给买卖建议，需要牌照，责任完全不同。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>全站不出现目标价、建议仓位、买卖点；文案统一用"方向 / 把握 / 多赚少赚"这类描述词。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>src/guide.js</code> · 各 <code>views/*.vue</code> 文案</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>加一个"建议买入价"，产品性质立刻改变，之前所有"不荐股"的表述都会变成自相矛盾。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k10-2">
+      <div class="front"><span class="k">商业</span><h3>四档会员与额度<small>我做的：free/trial/pro/max</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>分层不是为了限制，而是让免费用户看见"差什么、能得到什么"。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>四档权限与额度在服务端校验；前端显示剩余额度而不是点了才报错。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>src/qframe/auth/service.py</code> · <code>views/AccountView.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会做出"按钮点不动、点了报权限不足"的体验，免费用户第一次就流失。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k10-3">
+      <div class="front"><span class="k">定价</span><h3>可核对性就是定价权<small>我做的：台账作为核心卖点</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>财经内容遍地免费，能收钱的只有别人拿不到的数据，和不敢公开的记录。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>把台账做成首页可见的一等公民：说错了也留着，这正是它值钱的地方。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>views/TodayView.vue</code>、<code>views/AgentLedgerView.vue</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会去做"更准的预测"，永远比不过大厂模型，也永远收不到钱。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k10-4">
+      <div class="front"><span class="k">文案</span><h3>负结论只讲一次<small>我做的：免责集中到说明页</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>讲一遍建立信任，讲二十遍变成噪音。边界该在说明页讲清，页面上只留读数必需的标注。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>全站删掉重复免责与"为什么不"，只保留"样本不足""示例数据""落后 N 日"这类直接关系读数的标注。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>views/GuideView.vue</code>（集中讲）· 其他页只留徽章</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会写成通篇"风险提示、不构成投资建议"，用户第一屏就关掉——免责过度本身也是体验事故。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k10-5">
+      <div class="front"><span class="k">缺口</span><h3>转化漏斗还缺两块<small>我做的诊断：还没补上</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>能带来外部流量的"可分享单页"，和能讲清权益的"独立定价页"。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>诊断出来了：当前 <code>tab</code> 是裸变量、无 URL 同步，所以做不了 <code>/s/&lt;代码&gt;</code> 分享页；也没有权益页。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>webapp/src/App.vue</code>（需加 hash 同步）</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会把页面越做越多，但一个都无法被转发出去，用户永远只从你自己这一个入口进来。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q11-1">
+      <p class="qt"><em>11.1</em>免费用户点了付费功能，最好的处理是？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>隐藏按钮</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>可点，明确显示还差什么、解锁后得到什么</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>点了弹"权限不足"</button>
+      </div>
+      <p class="explain">隐藏让人不知道存在，报错让人烦。展示差距才产生转化。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：12 工程 ===== -->
+<section class="ch" id="ch12" data-ch="12">
+  <div class="ch-head"><span class="num">12</span><h2>工程交付 → 页面与上线</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">这一章做的是最后一公里：<b>让这套东西能被别人打开、每天自动更新、出问题能退回去</b>。</p>
+  <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">26 个页面</span><span class="chip">82 个接口</span><span class="chip">一条命令上线</span><span class="chip">三个定时任务</span></div>
+
+  <div class="cards">
+    <div class="card" data-id="k11-1">
+      <div class="front"><span class="k">前端</span><h3>Vue3 + Vite + ECharts<small>我做的：26 个视图的信息架构</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>组件化框架 + 构建工具 + 图表库。构建产物放 <code>web_dist/</code>，<code>base:'./'</code> 让子路径也能跑。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>26 个视图、约 5,474 行、76 个接口调用；导航集中在 <code>App.vue</code> 的 TABS 数组，一个裸 <code>tab</code> 变量切页。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>webapp/src/</code> · <code>vite.config.ts</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会用 <code>base:'/'</code> 部署到子路径，结果所有静态资源 404，页面白屏。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k11-2">
+      <div class="front"><span class="k">后端</span><h3>单文件 http.server<small>我做的：82 个路由分支</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>Python 标准库自带的多线程 HTTP 服务，没有框架、没有依赖、没有中间件。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>1,834 行、82 个路由分支，覆盖行情、财务、简报、台账、会员、管理；单命令启动。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/serve_app.py</code>（默认 8765）</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会以为它能扛并发。它的定位是单机自用、日请求千级，对外做平台就得换。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k11-3">
+      <div class="front"><span class="k">部署</span><h3>build → 传 → 重启 → 验活<small>我做的：deploy.sh</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>把本地改动发布到服务器并确认服务可用的固定流程。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>一条命令：提交改动 → 打包（不含 <code>data/</code>）→ 传到 <code>/opt/qframe</code> → 重启 systemd 服务 → 请求 <code>/api/health</code> → 核对远端提交号一致。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/deploy.sh</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会"传上去就算发布"，服务其实没起来，用户看到 502 你还在本地以为一切正常。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k11-4">
+      <div class="front"><span class="k">运维</span><h3>三个定时任务<small>我做的：数据自己长出来</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>用系统调度器（macOS 是 launchd）在固定时间执行脚本，失败可看日志。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>18:30 刷行情快照、19:30 跑 Agent 闭环、每 5 分钟自动提交（<code>chore(auto):</code> 前缀）。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>com.qframe.refresh.plist</code>、<code>com.qframe.agentloop.plist</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会全部靠手动跑，然后某天忘了跑，页面数据停在两周前还浑然不觉（虚拟盘就停过 24 天）。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k11-5">
+      <div class="front"><span class="k">治理</span><h3>唯一事实源与回滚<small>我做的：两份同源库的教训</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>同一份数据只能有一个权威副本；线上出问题优先退回上一个已验证版本。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>踩过坑：<code>quant/data/paper.db</code> 与 <code>quant-framework/data/quant/paper.db</code> 两份同源库，页面读的和脚本写的不是同一个，造成"数据不更新"的假象。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>两处 data 目录 · <code>DEPLOYED_COMMIT</code> 记录</p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>会花一整天怀疑代码，其实问题在"读错了库"。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k11-6">
+      <div class="front"><span class="k">协作</span><h3>九个仓库与一条推送<small>我做的：push_gitee.sh</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">是什么</span><p>按职责拆仓库：外层脚本、主工程、数据、五个练习项目、一个索引仓。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>一条命令推送九个仓库并逐行报告状态；远端全在私有仓库，换机器可复现。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>scripts/push_gitee.sh</code> · <code>docs/交接-项目交接手册.md</code></p></div>
+        <div class="row warn"><span class="lb">不懂</span><p>换机器时只有代码没有数据与文档，得从零猜一遍你当初怎么跑的。</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="q12-1">
+      <p class="qt"><em>12.1</em>部署脚本为什么最后要请求一次健康检查？</p>
+      <div class="opts">
+        <button class="opt" data-ok="0"><span class="mk">A</span>统计访问量</button>
+        <button class="opt" data-ok="1"><span class="mk">B</span>文件传上去不等于服务真的起来了</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>刷新缓存</button>
+      </div>
+      <p class="explain">进程崩溃、端口占用、依赖缺失，只有实际请求一次才暴露。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：13 术语 ===== -->
+<section class="ch" id="ch13" data-ch="13">
+  <div class="ch-head"><span class="num">13</span><h2>术语总表（带用途）</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">每个词都标了"我用它做了什么"，比单纯背定义有用得多。顶部搜索框可直接筛这张表。</p>
+
+  <table class="tb terms">
+    <thead><tr><th style="width:126px">术语</th><th style="width:44%">我用它做了什么</th><th>一句话定义</th></tr></thead>
+    <tbody id="termbody">
+      <tr><td>复权</td><td>统一行情与回测价格口径，避免假暴跌</td><td>修正分红送股造成的价格断层，前复权看走势、后复权算收益</td></tr>
+      <tr><td>基准</td><td>观点对账的参照系</td><td>用来对比的指数，本系统固定沪深300</td></tr>
+      <tr><td>超额收益</td><td>判定观点对错的唯一指标</td><td>标的收益减去基准收益</td></tr>
+      <tr><td>最大回撤</td><td>风险开关卡片的核心数字</td><td>从最高点跌到最低点的幅度</td></tr>
+      <tr><td>年化收益</td><td>收益拆三块时的统一口径</td><td>把不同时长收益折算成一年</td></tr>
+      <tr><td>胜率</td><td>否掉日线择时的依据之一</td><td>赚钱交易占全部交易的比例</td></tr>
+      <tr><td>盈亏比</td><td>和胜率一起算策略是否成立</td><td>平均盈利除以平均亏损</td></tr>
+      <tr><td>PF 盈亏因子</td><td>54 组网格检验的主指标</td><td>总盈利除以总亏损，约等于 1 表示无优势</td></tr>
+      <tr><td>回测</td><td>策略评估流水线</td><td>用历史数据重放规则，回答"过去成不成立"</td></tr>
+      <tr><td>样本内 / 样本外</td><td>检验参数是不是过拟合</td><td>调参用 / 验证用，只有后者作数</td></tr>
+      <tr><td>过拟合</td><td>网格检验的核心结论</td><td>参数记住了历史噪音，样本外归零</td></tr>
+      <tr><td>p 值</td><td>24 组行业检验的判据</td><td>策略无效时看到当前结果的概率</td></tr>
+      <tr><td>多重检验</td><td>解释"为什么 24 组都不显著才可信"</td><td>测很多组时假阳性必然出现</td></tr>
+      <tr><td>因子</td><td>观察榜打分与排序</td><td>能对未来收益打分的指标</td></tr>
+      <tr><td>IC</td><td>判断因子值不值得留</td><td>因子分数与未来收益的相关系数</td></tr>
+      <tr><td>前视偏差</td><td>财务数据按披露日入池</td><td>用了当时拿不到的信息</td></tr>
+      <tr><td>幸存者偏差</td><td>标的池构建时规避</td><td>只统计活着的标的，收益被高估</td></tr>
+      <tr><td>冲击成本</td><td>6.77%/年成本测算的一部分</td><td>自己的下单把价格推走造成的损耗</td></tr>
+      <tr><td>点时正确</td><td>回测与财务面板取数规则</td><td>严格按"当时公开可得"取数</td></tr>
+      <tr><td>快照</td><td>每日 18:30 落库，页面毫秒级读取</td><td>固定时刻存一份数据，保证可复现</td></tr>
+      <tr><td>数据新鲜度</td><td>「落后 N 个交易日」徽章</td><td>数据最后更新日与最新交易日的差</td></tr>
+      <tr><td>幻觉</td><td>用结构化输出与事实层约束它</td><td>模型生成语法通顺但事实错误的内容</td></tr>
+      <tr><td>结构化输出</td><td>观点四要素入库的前提</td><td>要求模型按固定字段填值</td></tr>
+      <tr><td>Function Calling</td><td>5 个行情工具，平均 3 步答完</td><td>模型输出"调哪个工具、传什么参数"</td></tr>
+      <tr><td>ReAct</td><td>查数类问题的处理范式</td><td>想一步、做一步、看结果的循环</td></tr>
+      <tr><td>Plan-and-Solve</td><td>出报告的范式</td><td>先列完整计划再逐步执行</td></tr>
+      <tr><td>LangGraph</td><td>取数→生成→校验→落库的流程图</td><td>把 Agent 流程画成状态图，支持环与检查点</td></tr>
+      <tr><td>Checkpoint</td><td>长流程可暂停、可恢复</td><td>流程中途存档</td></tr>
+      <tr><td>幂等</td><td>同一交易日同一标的只入账一次</td><td>重复执行不产生重复结果</td></tr>
+      <tr><td>RAG</td><td>研报问答链路</td><td>先检索相关片段再让模型回答</td></tr>
+      <tr><td>Chunk</td><td>研报切片</td><td>长文档切成的片段，直接影响检索质量</td></tr>
+      <tr><td>Embedding</td><td>语义检索</td><td>把文本转成向量，语义相近距离近</td></tr>
+      <tr><td>Rerank</td><td>召回 20 取前 5</td><td>对候选重新精排，用成本换精度</td></tr>
+      <tr><td>护栏</td><td>FAQ 8/8 命中、0.1 秒返回</td><td>高频直答、无依据拒答等约束</td></tr>
+      <tr><td>MCP</td><td>3 个工具对外，Cursor 可直接调</td><td>让 Agent 自动发现并调用外部能力的协议</td></tr>
+      <tr><td>只读桥</td><td>对外能力只能读不能写</td><td>把内部能力包成只读接口</td></tr>
+      <tr><td>反应式 Agent</td><td>0.6 秒的查数路径</td><td>一次工具调用直接回答</td></tr>
+      <tr><td>深思熟虑 Agent</td><td>28.6 秒的报告路径</td><td>多步规划、检索、写作、校验</td></tr>
+      <tr><td>路由层</td><td>20 题判定全对的分流器</td><td>先判断问题类型再分派处理层</td></tr>
+      <tr><td>延迟预算</td><td>慢任务分步回显</td><td>按用户耐心分配等待时间</td></tr>
+      <tr><td>观点台账</td><td>6 条观点、5 条方向性、0 条待对账已完成</td><td>记录判断四要素供到期结算</td></tr>
+      <tr><td>对账</td><td>T+5/10/20 与沪深300 比超额</td><td>到期判定观点对错</td></tr>
+      <tr><td>中性带</td><td>2% 以内不判</td><td>幅度太小分不清判断力与噪音</td></tr>
+      <tr><td>最小样本</td><td>20 条以下只列数</td><td>样本不足时不下结论的门槛</td></tr>
+      <tr><td>Wilson 区间</td><td>给命中率加误差带</td><td>小样本比例的置信范围</td></tr>
+      <tr><td>验活</td><td>部署脚本最后一步</td><td>实际请求健康检查确认服务可用</td></tr>
+      <tr><td>回滚</td><td>出问题退回上一个已部署提交</td><td>退版本而不是现场调试</td></tr>
+      <tr><td>唯一事实源</td><td>解决两份 paper.db 的教训</td><td>同一数据只保留一个权威副本</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== 视图：14 面试 ===== -->
+<section class="ch" id="ch14" data-ch="14">
+  <div class="ch-head"><span class="num">14</span><h2>面试八问</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">每张卡正面是问题，反面是"知识点 → 我做的功能 → 数字"的三段式答法。</p>
+
+  <div class="cards">
+    <div class="card" data-id="k12-1">
+      <div class="front"><span class="k">面试</span><h3>Q1 你的 Agent 怎么防止胡说<small>答：结构约束，不是调提示词</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>幻觉来自概率续写，靠约束而非"请求它诚实"来解决。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>三道闸：方向只有三档枚举、模板钉死禁止滥用"震荡"、数字只从事实层取不让模型自己算。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-agent/graph.py</code>、<code>memory.py</code></p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-2">
+      <div class="front"><span class="k">面试</span><h3>Q2 效果怎么评测<small>答：可对账 + 有门槛</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>可重复判据、兑现期、中性带、最小样本。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>每条观点记四要素，T+5/10/20 与沪深300 比超额，2% 内不判，样本不足 20 不下结论；现存 6 条、最早 T+5 在 2026-12-25。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>agent_scorecard.py</code></p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-3">
+      <div class="front"><span class="k">面试</span><h3>Q3 为什么用 LangGraph<small>答：流程有环有状态</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>状态图支持环、检查点、重试；链式调用不支持退回重写。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>取数 → 生成 → 校验 → 落库；校验不过退回重写，每步可观测。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest_agent/graph.py</code></p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-4">
+      <div class="front"><span class="k">面试</span><h3>Q4 工具调用失败怎么办<small>答：三道兜底</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>失败三型：选错工具、参数错、该停不停。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>入口统一转代码格式、失败记日志、写库幂等、设最大步数兜底。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>data.py</code> 的 <code>_code()</code>、<code>memory.py</code></p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-5">
+      <div class="front"><span class="k">面试</span><h3>Q5 成本怎么控<small>答：给具体数字</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>成本 ≈ 上下文长度 × 单价，控制上下文是主要手段。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>单份约 ¥0.01：小模型抽取、大模型只写结论、上下文只放检索片段。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>invest-agent/</code> 模型配置</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-6">
+      <div class="front"><span class="k">面试</span><h3>Q6 数据一致性怎么保证<small>答：口径 + 时点 + 追踪</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>复权口径、点时正确、新鲜度标注。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>复权统一、停牌不顺延、每格标落后交易日、每个数字可追到表与字段、明确唯一事实源。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>docs/数据字典.md</code>、<code>daily_snapshot.py</code></p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-7">
+      <div class="front"><span class="k">面试</span><h3>Q7 测出没用为什么还做<small>最好的一题</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>负结论也是资产：知道不该做什么。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>24 组检验 p 全不显著、54 组网格样本外 PF≈1.0、择时年化 −0.18%，于是定位成研究工具而非交易信号。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p><code>docs/产品/八周复盘.md</code></p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+    <div class="card" data-id="k12-8">
+      <div class="front"><span class="k">面试</span><h3>Q8 重做你改什么<small>答：都是顺序错</small></h3><span class="tick">○</span></div>
+      <div class="back">
+        <div class="row def"><span class="lb">知识</span><p>先定评测口径，再写功能；先定事实源，再写数据层。</p></div>
+        <div class="row did"><span class="lb">做了啥</span><p>三件：评测口径前置、唯一事实源写进架构、先做可分享单标的页再做第 20 个页面。</p></div>
+        <div class="row pos"><span class="lb">在哪</span><p>这一条来自实际返工记录</p></div>
+        <button class="mark">记住了</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    共 14 章 · 70 张知识卡 · 15 道自测 · 48 条术语。进度存在本机浏览器，点「重置」会清零。<br>
+    所有数字与结论均来自这套系统的实测记录，可在项目文档中逐条追溯。
+  </footer>
+</section>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY='qframe-knowledge-v1';
+  var store={known:{},quiz:{}};
+  try{ var raw=localStorage.getItem(KEY); if(raw) store=JSON.parse(raw); }catch(e){}
+  store.known=store.known||{}; store.quiz=store.quiz||{};
+
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var questions=[].slice.call(document.querySelectorAll('.q'));
+  var navLinks=[].slice.call(document.querySelectorAll('nav.side a'));
+  var secs=[].slice.call(document.querySelectorAll('section.ch'));
+  var pnum=document.getElementById('pnum'), pbar=document.getElementById('pbar');
+  var total=cards.length+questions.length;
+
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+  function qRight(q){
+    var p=store.quiz[q.getAttribute('data-qid')];
+    if(p===undefined||p===null) return false;
+    var opts=q.querySelectorAll('.opt');
+    return opts[p] && opts[p].dataset.ok==='1';
+  }
+  function paintCard(c){
+    var id=c.getAttribute('data-id');
+    c.classList.toggle('known',!!store.known[id]);
+    c.querySelector('.tick').textContent=store.known[id]?'●':'○';
+  }
+  function paintQ(q){
+    var id=q.getAttribute('data-qid'), picked=store.quiz[id];
+    if(picked===undefined||picked===null) return;
+    q.classList.add('answered');
+    [].slice.call(q.querySelectorAll('.opt')).forEach(function(o,i){
+      o.classList.remove('pick-ok','pick-bad');
+      if(i===picked) o.classList.add(o.dataset.ok==='1'?'pick-ok':'pick-bad');
+      if(o.dataset.ok==='1') o.classList.add('pick-ok');
+    });
+  }
+  function ratio(sec){
+    var cs=[].slice.call(sec.querySelectorAll('.card'));
+    var qs=[].slice.call(sec.querySelectorAll('.q'));
+    var done=0;
+    cs.forEach(function(c){ if(store.known[c.getAttribute('data-id')]) done++; });
+    qs.forEach(function(q){ if(qRight(q)) done++; });
+    return {done:done,all:cs.length+qs.length};
+  }
+  function paintAll(){
+    var done=0;
+    cards.forEach(function(c){ paintCard(c); if(store.known[c.getAttribute('data-id')]) done++; });
+    questions.forEach(function(q){ paintQ(q); if(qRight(q)) done++; });
+    pnum.textContent=done+' / '+total;
+    pbar.style.width=(total?done/total*100:0)+'%';
+    secs.forEach(function(s){
+      var r=ratio(s), el=s.querySelector('[data-ratio]');
+      if(!el) return;
+      el.textContent=r.all?(r.done+'/'+r.all):'';
+      el.classList.toggle('full',r.all>0&&r.done===r.all);
+    });
+    navLinks.forEach(function(a){
+      var s=document.getElementById(a.getAttribute('href').slice(1));
+      if(!s) return;
+      var r=ratio(s);
+      a.classList.toggle('done',r.all>0&&r.done===r.all);
+    });
+  }
+
+  cards.forEach(function(c){
+    c.querySelector('.front').addEventListener('click',function(){ c.classList.toggle('open'); });
+    var btn=c.querySelector('.mark');
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var id=c.getAttribute('data-id');
+      if(store.known[id]) delete store.known[id]; else store.known[id]=1;
+      save(); paintAll();
+    });
+  });
+
+  questions.forEach(function(q){
+    [].slice.call(q.querySelectorAll('.opt')).forEach(function(o,i){
+      o.addEventListener('click',function(){
+        store.quiz[q.getAttribute('data-qid')]=i;
+        save(); paintQ(q); paintAll();
+      });
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    if(!confirm('清空所有标记与答题记录？')) return;
+    store={known:{},quiz:{}}; save();
+    cards.forEach(function(c){ c.classList.remove('known','open'); });
+    questions.forEach(function(q){ q.classList.remove('answered'); });
+    paintAll();
+  });
+
+  var qInput=document.getElementById('q'), nomatch=document.getElementById('nomatch');
+  qInput.addEventListener('input',function(){
+    var kw=qInput.value.trim().toLowerCase();
+    if(!kw){
+      cards.forEach(function(c){c.classList.remove('hide');});
+      secs.forEach(function(s){s.hidden=false;});
+      [].slice.call(document.querySelectorAll('#termbody tr, #revtable tbody tr')).forEach(function(tr){tr.classList.remove('hide');});
+      nomatch.style.display='none'; return;
+    }
+    var hit=0;
+    cards.forEach(function(c){
+      var ok=(c.textContent||'').toLowerCase().indexOf(kw)>=0;
+      c.classList.toggle('hide',!ok); if(ok) hit++;
+    });
+    secs.forEach(function(s){
+      var n=s.querySelectorAll('.card:not(.hide)').length;
+      var inTitle=(s.querySelector('h2').textContent||'').toLowerCase().indexOf(kw)>=0;
+      s.hidden=(n===0&&!inTitle);
+    });
+    [].slice.call(document.querySelectorAll('#termbody tr, #revtable tbody tr')).forEach(function(tr){
+      var ok=(tr.textContent||'').toLowerCase().indexOf(kw)>=0;
+      tr.classList.toggle('hide',!ok); if(ok) hit++;
+    });
+    nomatch.style.display=(hit===0)?'block':'none';
+  });
+
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{rootMargin:'-72px 0px -70% 0px'});
+  secs.forEach(function(s){ io.observe(s); });
+
+  paintAll();
+})();
+</script>
+</body>
+</html>
