@@ -128,13 +128,36 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   .card .back{display:block}
   .card{break-inside:avoid}
 }
+/* ===== 流程图 ===== */
+.fx{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 20px}
+.fx h3{font-size:15.6px;margin:0 0 3px}
+.fx .sub{font-size:12.4px;color:var(--ink-3);margin:0 0 15px;line-height:1.6}
+.fx .sub code{font-family:ui-monospace,Menlo,monospace;font-size:11.4px;background:#f4f0e6;padding:1px 4px;border-radius:3px;color:#7a4a1c}
+.chain{max-width:700px}
+.n{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;padding:9px 11px;border:1px solid #e4dfd4;border-radius:8px;background:#fdfcf8}
+.n .i{width:22px;height:22px;border-radius:50%;background:var(--accent-2);color:#fff;font:600 11px/22px ui-monospace,monospace;text-align:center;flex:none}
+.n b{display:block;font-size:13.7px;font-weight:600;color:var(--ink)}
+.n small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.6;margin-top:2px}
+.n .f{display:inline-block;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#7a4a1c;background:#f4f0e6;padding:1px 5px;border-radius:3px}
+.n.br{border-style:dashed;background:#fdf8ec;border-color:#e6d6b4}
+.n.br .i{background:#b08a2e}
+.n.br small{color:#6b5320}
+.n.end{background:#eef5f0;border-color:#c9dcd1}
+.n.end .i{background:var(--ok)}
+.a{position:relative;height:15px;margin-left:27px}
+.a::before{content:"";position:absolute;left:5px;top:0;bottom:5px;width:1.5px;background:#dbd4c5}
+.a::after{content:"▼";position:absolute;left:1.5px;bottom:-1px;color:#c9c1ae;font-size:8px;line-height:1}
+.fnote{margin:12px 0 0;padding:9px 12px;background:#f8f5ee;border-radius:6px;font-size:12.6px;color:var(--ink-2);line-height:1.65}
+.fnote b{color:var(--ink)}
+@media print{.n{break-inside:avoid}}
+
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="top-in">
-    <div class="brand"><b>知识脉络手册</b><span>用知识 → 做功能 → 讲清楚</span></div>
+    <div class="brand"><b>知识脉络手册</b><span>知识 → 功能 → 流程图</span></div>
     <div class="search"><input id="q" type="search" placeholder="搜知识点 / 功能 / 文件名…"></div>
     <div class="prog"><span id="pnum">0 / 0</span><div class="bar"><i id="pbar"></i></div></div>
     <button class="btn-ghost" id="reset">重置</button>
@@ -146,18 +169,19 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <p class="t">知识脉络</p>
   <a href="#ch1"><span class="n">01</span><span class="dot"></span>这张图的读法</a>
   <a href="#ch2"><span class="n">02</span><span class="dot"></span>功能反查总表</a>
-  <a href="#ch3"><span class="n">03</span><span class="dot"></span>金融常识 → 对账与风控</a>
-  <a href="#ch4"><span class="n">04</span><span class="dot"></span>数据工程 → 快照与新鲜度</a>
-  <a href="#ch5"><span class="n">05</span><span class="dot"></span>统计验证 → 回测与剔除</a>
-  <a href="#ch6"><span class="n">06</span><span class="dot"></span>Agent 基础 → 观点生成</a>
-  <a href="#ch7"><span class="n">07</span><span class="dot"></span>RAG → 研报问答</a>
-  <a href="#ch8"><span class="n">08</span><span class="dot"></span>MCP → 对外给别人用</a>
-  <a href="#ch9"><span class="n">09</span><span class="dot"></span>多层编排 → 快答与深研</a>
-  <a href="#ch10"><span class="n">10</span><span class="dot"></span>评测 → 台账与记分卡</a>
-  <a href="#ch11"><span class="n">11</span><span class="dot"></span>产品思维 → 分层与边界</a>
-  <a href="#ch12"><span class="n">12</span><span class="dot"></span>工程交付 → 页面与上线</a>
-  <a href="#ch13"><span class="n">13</span><span class="dot"></span>术语总表（带用途）</a>
-  <a href="#ch14"><span class="n">14</span><span class="dot"></span>面试八问</a>
+  <a href="#chflow"><span class="n">03</span><span class="dot"></span>功能流程图</a>
+  <a href="#ch3"><span class="n">04</span><span class="dot"></span>金融常识 → 对账与风控</a>
+  <a href="#ch4"><span class="n">05</span><span class="dot"></span>数据工程 → 快照与新鲜度</a>
+  <a href="#ch5"><span class="n">06</span><span class="dot"></span>统计验证 → 回测与剔除</a>
+  <a href="#ch6"><span class="n">07</span><span class="dot"></span>Agent 基础 → 观点生成</a>
+  <a href="#ch7"><span class="n">08</span><span class="dot"></span>RAG → 研报问答</a>
+  <a href="#ch8"><span class="n">09</span><span class="dot"></span>MCP → 对外给别人用</a>
+  <a href="#ch9"><span class="n">10</span><span class="dot"></span>多层编排 → 快答与深研</a>
+  <a href="#ch10"><span class="n">11</span><span class="dot"></span>评测 → 台账与记分卡</a>
+  <a href="#ch11"><span class="n">12</span><span class="dot"></span>产品思维 → 分层与边界</a>
+  <a href="#ch12"><span class="n">13</span><span class="dot"></span>工程交付 → 页面与上线</a>
+  <a href="#ch13"><span class="n">14</span><span class="dot"></span>术语总表（带用途）</a>
+  <a href="#ch14"><span class="n">15</span><span class="dot"></span>面试八问</a>
 </nav>
 
 <main id="main">
@@ -238,9 +262,211 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   <div class="note" style="margin-top:16px"><b>怎么用这张表：</b>面试前闭眼指着任意一行，能说出"这个功能靠哪三个知识、缺一个会怎样"，就算过关。</div>
 </section>
 
+<!-- ===== 视图：03 功能流程图 ===== -->
+<section class="ch" id="chflow" data-ch="3">
+  <div class="ch-head"><span class="num">03</span><h2>功能流程图</h2><span class="ratio" data-ratio></span></div>
+  <p class="lead">上一章说"哪个功能靠哪些知识"，这一章说<b>"知识在什么顺序上被用掉"</b>。八张图，从触发到产出，中间的分支和失败路都画出来。</p>
+
+  <div class="fx">
+    <h3>A · 观点生成闭环（invest-agent + agent_loop.sh）</h3>
+    <p class="sub">每天 19:30 自动跑，四步：刷行情 → 出观点 → 对账 → 记分卡。核心是"先生成、后校验、再入账"，任何一步失败都不污染台账。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>触发</b><small>定时器到点调用闭环脚本；也可以手动跑，非交易日加 FORCE 补跑</small><span class="f">com.qframe.agentloop.plist · scripts/agent_loop.sh</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>1/4 刷行情</b><small>先由 qframe 统一刷 6 个标的 + 沪深300 到本地缓存，invest-agent 只读同一份。原因有两个：东财限流时直连会失败；工作台和 Agent 必须是同一个收盘价</small><span class="f">daily_snapshot.py --task fetch --csv data/demo/watch_agent_loop.csv</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">3</span><div><b>定记账日</b><small>取基准指数缓存里最后一根日线的日期作为"行情日"，而不是系统今天</small><span class="f">load_frame('sh000300').index[-1]</span></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">4</span><div><b>分支：行情日不是今天，且没设 FORCE</b><small>说明今天未收盘或非交易日 → 跳过生成，只跑对账。这样不会把空数据记成观点</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">5</span><div><b>2/4 逐标的查重</b><small>先查台账：这只票当天已有观点就跳过，不重复烧 token。这是幂等的第一道闸</small><span class="f">select 1 from agent_view where symbol=? and day=?</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">6</span><div><b>图节点 fetch_data</b><small>取行情与财务事实；入口统一把带前缀代码转成 6 位（sh600519 → 600519），否则数据源查无此票</small><span class="f">invest_agent/graph.py · data.py 的 _code()</span></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">7</span><div><b>条件边 route_after_fetch</b><small>取数出错 → 直接结束，不带着空数据往下走</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">8</span><div><b>图节点 fetch_news</b><small>按标的取相关资讯，关键词可选（清单里每行第二列）</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">9</span><div><b>图节点 analyze</b><small>模型只在事实之上做判断：方向必须落在看多/看空/震荡三档，把握落在高/中/低三档；禁止拿"震荡"当逃兵</small><span class="f">AGENT_STANCE=commit</span></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">10</span><div><b>条件边 route_after_analyze</b><small>分析失败 → 结束，不写半成品</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">11</span><div><b>图节点 write_report</b><small>四件事一次做完：写 md 报告 → 收集证据并校验文中数字 → 导出 JSON 旁车 → 写 append-only 台账（同日重复只保留首次）</small><span class="f">verify_numbers() · export_conclusion()</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">12</span><div><b>3/4 对账回填</b><small>把到期（T+5/10/20）的观点按相对沪深300 的超额判对错，中性带 2% 以内不判</small><span class="f">python -m qframe.review.agent_views fill</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">13</span><div><b>4/4 记分卡</b><small>聚合样本，低于 20 条只列数不下结论，输出 md 供页面读取</small><span class="f">scripts/agent_scorecard.py --horizon 5</span></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>每天最多 6 条结构化观点入账；单份成本约 ¥0.01；首批 T+5 于 2026-12-25 出结果。当前台账 6 条、方向性 5 条、已对账 0 条</small></div></div>
+    </div>
+    <p class="fnote"><b>三个真踩过的坑（面试可讲）：</b>① shell 变量紧挨中文会触发 unbound variable，要写成 <code>${VAR}</code>；② 带前缀代码直接传给数据源查不到，得先取 6 位；③ 用"今天"当记账日，上午跑会把还没生成的日线记成观点——改用基准最后一根日线后才干净。</p>
+  </div>
+
+  <div class="fx">
+    <h3>B · 研报问答（RAG：rag-agent）</h3>
+    <p class="sub">两条路：能直接答的不花一分钱，要检索的必须带出处。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>问题进来</b><small>先做归一（去口语、补标的）</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>FAQ 护栏判命中</b><small>高频问题走固定答案，不经过模型</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">3</span><div><b>分支：命中</b><small>直接返回，约 0.1 秒；8 条 FAQ 全部命中</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">4</span><div><b>向量召回</b><small>研报与年报按段落、标题边界切块（相邻留重叠），按语义相似度取 20 条</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">5</span><div><b>重排取前 5</b><small>用更贵的模型对这 20 条精排，只把 5 条给主模型——用成本换精度</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">6</span><div><b>生成并挂出处</b><small>只允许基于这 5 段回答，每条结论要指回原文位置</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">7</span><div><b>分支：检索不到依据</b><small>明确说"资料里没有"，并给出能查到的相邻内容；不编</small></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>带引用的答案；78 个用例通过率 90%，完整链路 3.2–3.9 秒</small></div></div>
+    </div>
+  </div>
+
+  <div class="fx">
+    <h3>C · 行情快问快答（fc-data-assistant）</h3>
+    <p class="sub">模型不自己算数，它只决定"该查什么"，数字全部由工具返回。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>问题进来</b><small>例如"茅台近 20 日均线拐头了吗"</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>模型读工具清单</b><small>5 个工具的说明要写得像给人看的说明书，否则模型选错</small><span class="f">fc-data-assistant</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">3</span><div><b>决定调不调、调哪个、传什么</b><small>参数非法会被入口拦下并回填错误，让模型自己改</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">4</span><div><b>执行工具</b><small>覆盖 728 只标的的行情、均线、涨跌统计</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">5</span><div><b>结果回填</b><small>把工具返回值送回去，模型据此决定是否还要下一步</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">6</span><div><b>循环</b><small>还需要取数就回到第 3 步，设最大步数与超时，不许无限绕</small></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>回答 + 用到的数据；平均 3 步答完，35 个用例通过率 86%</small></div></div>
+    </div>
+  </div>
+
+  <div class="fx">
+    <h3>D · 对外提供工具（MCP：invest-mcp）</h3>
+    <p class="sub">不是我给你写对接代码，而是客户端自己来读我的能力清单。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>客户端启动 server</b><small>Cursor / Cherry Studio 里配置一行命令就能接上</small><span class="f">python -m invest_mcp.server</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>握手：读取工具清单</b><small>Server 自报"有哪 3 个工具、各要什么参数"，客户端自动登记</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">3</span><div><b>用户在客户端提问</b><small>模型看到清单后自己决定调用哪个</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">4</span><div><b>调用 → 只读桥</b><small>所有读操作走只读桥拿 qframe 的数据；不写库、不下单，最坏情况是查到旧数</small><span class="f">mcp_bridge.py</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">5</span><div><b>结果回模型</b><small>模型组织回答，用户看到的是结论而不是原始 JSON</small></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>3 个工具、24 个用例通过率 93%，三个工具在客户端实测全通</small></div></div>
+    </div>
+  </div>
+
+  <div class="fx">
+    <h3>E · 难度路由（hybrid-advisor）</h3>
+    <p class="sub">同一个入口，两条速度差 47 倍的路。路由错了整条链白跑，所以单独评测（20/20）。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>问题进来</b><small>统一入口，用户不需要知道背后有几层</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>协调层分类</b><small>用便宜的小模型或规则判断：查数 / 分析 / 闲聊。任务很窄，不需要聪明</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">3A</span><div><b>查数 → 反应式</b><small>一次工具调用直接答，0.6 秒</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">3B</span><div><b>分析 → 深思熟虑</b><small>Plan → 检索 → 写 → 校验，28.6 秒；慢任务分步回显进度</small></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>统一格式返回；28 个用例通过率 83%，路由判定 20 题全对</small></div></div>
+    </div>
+    <p class="fnote"><b>为什么这么设计：</b>80% 的请求是简单问题，让它们走便宜路径，成本才控得住；全走深思熟虑，单用户月成本可能超过订阅费。</p>
+  </div>
+
+  <div class="fx">
+    <h3>F · 对账与记分卡（评测的主链路）</h3>
+    <p class="sub">这套系统唯一"自己判自己"的地方。三道闸：中性带、最小样本、区间。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>读台账</b><small>每条记录四要素：标的、日期、方向、把握</small><span class="f">agent_view 表</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>判断是否到期</b><small>按 T+5 / T+10 / T+20 三个兑现期分别结算</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">3</span><div><b>取区间收盘</b><small>标的与沪深300 都用同一复权口径取起止收盘，停牌不顺延</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">4</span><div><b>算超额</b><small>标的涨跌 − 基准涨跌；看多要求为正，看空要求为负</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">5</span><div><b>判：|超额| &lt; 2% → 中性</b><small>幅度太小分不清判断力和噪音，记中性不算对也不算错</small><span class="f">中性带 0.02</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">6</span><div><b>聚合</b><small>分离"已对账 / 待对账"；样本不足 20 条只列数不下结论</small><span class="f">MIN_SAMPLE=20</span></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>记分卡 md → 页面「观点对账」；当前 6 条、5 条方向性、0 条待对账已完成</small></div></div>
+    </div>
+  </div>
+
+  <div class="fx">
+    <h3>G · 每日行情快照（数据层）</h3>
+    <p class="sub">页面永远读本地库，不现场拉接口。这是"毫秒级打开"和"数字可复现"的前提。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>18:30 定时触发</b><small>收盘后固定时刻，早于 19:30 的观点生成</small><span class="f">com.qframe.refresh.plist</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>读标的清单</b><small>6 个标的 + 基准 sh000300，清单是一个 csv，加标的不用改代码</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">3</span><div><b>取数</b><small>走公开数据源，单只失败不影响其他；失败时保留旧数据而不是清空</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">4</span><div><b>统一口径</b><small>复权口径统一 + 打上抓取时间戳，供后续算"落后几个交易日"</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">5</span><div><b>写库</b><small>落 sqlite，页面读的就是这份</small><span class="f">data/qframe.db</span></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>页面毫秒级读取；每格标注"数据落后 N 个交易日"</small></div></div>
+    </div>
+  </div>
+
+  <div class="fx">
+    <h3>H · 一条命令上线（部署）</h3>
+    <p class="sub">传上去不等于跑起来，所以最后一步必须验活。</p>
+    <div class="chain">
+      <div class="n"><span class="i">1</span><div><b>本地改动</b><small>先把工作区提交，保证线上版本能对应到一个提交号</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">2</span><div><b>构建前端</b><small>输出到 web_dist，base 用相对路径以支持子路径部署</small><span class="f">npm run build → ../web_dist</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">3</span><div><b>打包发布范围</b><small>只带代码、脚本、产物、文档、配置；data/ 永不发布</small><span class="f">scripts/deploy.sh</span></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">4</span><div><b>传到服务器并记录提交号</b><small>落到 /opt/qframe，写入 DEPLOYED_COMMIT</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">5</span><div><b>重启服务</b><small>systemd 服务 qframe 重启，进程起来不代表接口可用</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">6</span><div><b>验活</b><small>请求 /api/health 必须返回 ok</small></div></div>
+      <div class="a"></div>
+      <div class="n"><span class="i">7</span><div><b>核对版本</b><small>远端 DEPLOYED_COMMIT 必须等于本地 HEAD，否则说明传到一半</small></div></div>
+      <div class="a"></div>
+      <div class="n br"><span class="i">8</span><div><b>失败分支：回滚</b><small>退回上一个已验证提交再排查，不在线上现场调试</small></div></div>
+      <div class="a"></div>
+      <div class="n end"><span class="i">✓</span><div><b>产出</b><small>可访问的线上版本 + 可追溯的提交号</small></div></div>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <p class="qh">自测</p>
+    <div class="q" data-qid="qf-1">
+      <p class="qt"><em>F1</em>观点生成闭环里，为什么"查重"要放在跑模型之前？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>跳过已入账的标的，不重复烧 token，也避免重复观点污染统计</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>为了加快数据库查询</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>因为模型不支持重复调用</button>
+      </div>
+      <p class="explain">幂等要挡在花钱之前，而不是写完再删重复。</p>
+    </div>
+    <div class="q" data-qid="qf-2">
+      <p class="qt"><em>F2</em>部署脚本里"验活"和"核对提交号"分别在防什么？</p>
+      <div class="opts">
+        <button class="opt" data-ok="1"><span class="mk">A</span>验活防服务没起来，核对提交号防只传了一半</button>
+        <button class="opt" data-ok="0"><span class="mk">B</span>两个都是在测网速</button>
+        <button class="opt" data-ok="0"><span class="mk">C</span>都是为了刷新缓存</button>
+      </div>
+      <p class="explain">一个查"能不能用"，一个查"是不是这一版"。两者都过才叫发布成功。</p>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 视图：03 金融常识 ===== -->
 <section class="ch" id="ch3" data-ch="3">
-  <div class="ch-head"><span class="num">03</span><h2>金融常识 → 对账与风控</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">04</span><h2>金融常识 → 对账与风控</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章的知识全部服务于一个功能：<b>判断一条观点到期算不算对</b>，以及怎么不被自己骗。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点对账</span><span class="chip">收益拆成三块</span><span class="chip">风险开关</span><span class="chip">观察榜剔除</span></div>
 
@@ -352,7 +578,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：04 数据工程 ===== -->
 <section class="ch" id="ch4" data-ch="4">
-  <div class="ch-head"><span class="num">04</span><h2>数据工程 → 快照与新鲜度</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">05</span><h2>数据工程 → 快照与新鲜度</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章解决一个功能：<b>让页面上的每个数字都能被追问到源头</b>。做不到，就不该显示它。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">每日行情快照</span><span class="chip">数据新鲜度徽章</span><span class="chip">财务面板</span><span class="chip">数据字典</span></div>
 
@@ -435,7 +661,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：05 统计验证 ===== -->
 <section class="ch" id="ch5" data-ch="5">
-  <div class="ch-head"><span class="num">05</span><h2>统计验证 → 回测与剔除</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">06</span><h2>统计验证 → 回测与剔除</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章的知识用来干一件很反直觉的事：<b>证明自己的策略不行，并且把这个结论写进产品</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">回测报告</span><span class="chip">参数网格检验</span><span class="chip">观察榜剔除</span><span class="chip">记分卡门槛</span></div>
 
@@ -537,7 +763,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：06 Agent ===== -->
 <section class="ch" id="ch6" data-ch="6">
-  <div class="ch-head"><span class="num">06</span><h2>Agent 基础 → 观点生成</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">07</span><h2>Agent 基础 → 观点生成</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章的知识用来做出<b>每天六条、结构固定、能入库对账的观点</b>。核心不是让模型聪明，是让它受约束。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点生成</span><span class="chip">结构化输出</span><span class="chip">每日闭环脚本</span><span class="chip">研究助手</span></div>
 
@@ -639,7 +865,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：07 RAG ===== -->
 <section class="ch" id="ch7" data-ch="7">
-  <div class="ch-head"><span class="num">07</span><h2>RAG → 研报问答</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">08</span><h2>RAG → 研报问答</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是一个功能：<b>问一句话，能指到研报里那一段</b>，而不是给一段像模像样的废话。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">研报问答</span><span class="chip">FAQ 护栏</span><span class="chip">结论卡引用</span></div>
 
@@ -722,7 +948,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：08 MCP ===== -->
 <section class="ch" id="ch8" data-ch="8">
-  <div class="ch-head"><span class="num">08</span><h2>MCP → 对外给别人用</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">09</span><h2>MCP → 对外给别人用</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是一个功能：<b>让别人在 Cursor 之类的客户端里，直接调用我的投研能力</b>，而不用我给他们写对接代码。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">MCP Server</span><span class="chip">只读工具桥</span></div>
 
@@ -785,7 +1011,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：09 多层 ===== -->
 <section class="ch" id="ch9" data-ch="9">
-  <div class="ch-head"><span class="num">09</span><h2>多层编排 → 快答与深研</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">10</span><h2>多层编排 → 快答与深研</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是取舍：<b>什么问题值得花 30 秒，什么问题必须 1 秒内回</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">难度路由</span><span class="chip">反应式快答</span><span class="chip">深思熟虑报告</span></div>
 
@@ -848,7 +1074,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：10 评测 ===== -->
 <section class="ch" id="ch10" data-ch="10">
-  <div class="ch-head"><span class="num">10</span><h2>评测 → 台账与记分卡</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">11</span><h2>评测 → 台账与记分卡</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章是整套系统的灵魂：<b>我怎么知道自己错了</b>。面试里最能拉开差距的就是这一块。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">观点台账</span><span class="chip">到期对账</span><span class="chip">记分卡</span><span class="chip">最小样本门槛</span></div>
 
@@ -950,7 +1176,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：11 产品 ===== -->
 <section class="ch" id="ch11" data-ch="11">
-  <div class="ch-head"><span class="num">11</span><h2>产品思维 → 分层与边界</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">12</span><h2>产品思维 → 分层与边界</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是功能之外的判断：<b>哪些话能说、哪些钱能收、哪些东西不能给</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">会员四档</span><span class="chip">额度显示</span><span class="chip">说明页</span><span class="chip">单标的页（缺口）</span></div>
 
@@ -1023,7 +1249,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：12 工程 ===== -->
 <section class="ch" id="ch12" data-ch="12">
-  <div class="ch-head"><span class="num">12</span><h2>工程交付 → 页面与上线</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">13</span><h2>工程交付 → 页面与上线</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">这一章做的是最后一公里：<b>让这套东西能被别人打开、每天自动更新、出问题能退回去</b>。</p>
   <div class="funcs"><span class="lbl">本章撑起的功能</span><span class="chip on">26 个页面</span><span class="chip">82 个接口</span><span class="chip">一条命令上线</span><span class="chip">三个定时任务</span></div>
 
@@ -1106,7 +1332,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：13 术语 ===== -->
 <section class="ch" id="ch13" data-ch="13">
-  <div class="ch-head"><span class="num">13</span><h2>术语总表（带用途）</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">14</span><h2>术语总表（带用途）</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">每个词都标了"我用它做了什么"，比单纯背定义有用得多。顶部搜索框可直接筛这张表。</p>
 
   <table class="tb terms">
@@ -1166,7 +1392,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
 
 <!-- ===== 视图：14 面试 ===== -->
 <section class="ch" id="ch14" data-ch="14">
-  <div class="ch-head"><span class="num">14</span><h2>面试八问</h2><span class="ratio" data-ratio></span></div>
+  <div class="ch-head"><span class="num">15</span><h2>面试八问</h2><span class="ratio" data-ratio></span></div>
   <p class="lead">每张卡正面是问题，反面是"知识点 → 我做的功能 → 数字"的三段式答法。</p>
 
   <div class="cards">
@@ -1245,7 +1471,7 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 0;font-si
   </div>
 
   <footer>
-    共 14 章 · 70 张知识卡 · 15 道自测 · 48 条术语。进度存在本机浏览器，点「重置」会清零。<br>
+    共 15 章 · 70 张知识卡 · 17 道自测 · 48 条术语 · 8 张流程图。进度存在本机浏览器，点「重置」会清零。<br>
     所有数字与结论均来自这套系统的实测记录，可在项目文档中逐条追溯。
   </footer>
 </section>
